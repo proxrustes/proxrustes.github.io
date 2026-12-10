@@ -285,6 +285,10 @@ a:hover { color: var(--accent-dark); }
 .tags { display: flex; gap: 6px; flex-wrap: wrap; }
 .tag { font-size: 13px; background: var(--tag); border-radius: 6px; padding: 3px 10px; }
 
+.tropes { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--muted); }
+.tropes:empty { display: none; }
+.tropes p { margin: 0; }
+
 
 .side { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
 .side[hidden] { display: none; }
@@ -306,6 +310,33 @@ a.part:hover .part__title { color: var(--accent); text-decoration: underline; }
 .also { margin: 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; }
 
 #restart { align-self: flex-start; }
+
+/* Теги */
+
+.pick { min-height: 100vh; padding-top: 32px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 20px; }
+.pick__title { margin: 0; font-size: clamp(36px, 5vw, 52px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; }
+.pick__lead { margin: 0; font-size: 19px; color: var(--text-2); max-width: 560px; }
+.pick__foot { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+.pick__foot .mono { text-transform: none; letter-spacing: 0; font-size: 13px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 12px; max-width: 760px; }
+.chip {
+  font-family: var(--serif);
+  font-size: 20px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-line);
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  gap: 10px;
+  align-items: baseline;
+  transition: background 0.15s, color 0.15s;
+}
+.chip:hover { background: var(--accent-soft); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--card); }
+.chip__count { font-family: var(--mono); font-size: 12px; opacity: 0.6; }
 
 /* Дерево */
 
@@ -334,6 +365,7 @@ a.part:hover .part__title { color: var(--accent); text-decoration: underline; }
   align-items: baseline;
 }
 .node__num { font-family: var(--mono); font-size: 11px; font-style: normal; opacity: 0.7; }
+.node--empty { background: var(--tag); color: var(--muted); }
 
 .branches { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; }
 .branch {

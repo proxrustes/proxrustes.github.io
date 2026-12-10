@@ -1,7 +1,16 @@
 // Опитувальник-дерево. Дані текстів, cover(), el(), renderWork() — з quiz.js.
 // Вузол: { text, options: [...] }. Варіант веде або в інший вузол (next), або одразу до тексту (work).
 // adult: true — варіант бачать лише ті, кому є 18. setAdult — відповідь на питання про вік.
+// keep — категорична відповідь: далі лишаються тільки тексти, для яких keep(w) повертає true.
 const TREE = {
+  time: {
+    text: "Скільки в тебе часу?",
+    options: [
+      { label: "поки закипить чайник", keep: (w) => words(w) < 1000, next: "age" },
+      { label: "на одну каву", keep: (w) => words(w) >= 1000 && words(w) <= 5000, next: "age" },
+      { label: "цілий вечір або більше", keep: (w) => words(w) > 5000, next: "age" },
+    ],
+  },
   age: {
     text: "Тобі вже є 18?",
     options: [
@@ -12,7 +21,7 @@ const TREE = {
   fandom: {
     text: "Фанфіки чи оригінальне?",
     options: [
-      { label: "оригінальне", next: "time" },
+      { label: "оригінальне", next: "era" },
       { label: "фанфіки", next: "hp" },
     ],
   },
@@ -30,27 +39,13 @@ const TREE = {
       { label: "з Тонкс, і їм обом погано", work: "I", adult: true },
     ],
   },
-  time: {
-    text: "Скільки в тебе часу?",
-    options: [
-      { label: "поки закипить чайник", next: "short" },
-      { label: "вечір або більше", next: "era" },
-    ],
-  },
-  short: {
-    text: "Чайник уже шумить. Що ближче?",
-    options: [
-      { label: "історія", work: "Z" },
-      { label: "різдво, але моторошно", work: "SR" },
-      { label: "космос", work: "V" },
-    ],
-  },
   era: {
     text: "Яке десятиліття пахне тобі домом?",
     options: [
+      { label: "XVII століття", work: "Z" },
       { label: "сорокові", next: "forties" },
-      { label: "двохтисячні", next: "noughties" },
-      { label: "2023", next: "car" },
+      { label: "нульові", next: "noughties" },
+      { label: "двадцяті", next: "car" },
       { label: "майбутнє, якого краще б не було", next: "future" },
     ],
   },
@@ -65,6 +60,7 @@ const TREE = {
     text: "Що хочеш відчути?",
     options: [
       { label: "щоб мурашки по спині", work: "SN" },
+      { label: "щось різдвяне", work: "SR" },
       { label: "поіржати", work: "YU" },
       { label: "почервоніти", work: "MN", adult: true },
     ],
@@ -85,12 +81,57 @@ const TREE = {
   },
 };
 
-const TREE_ROOT = "age";
+const TREE_ROOT = "time";
 
-// Шлях: [{ node, option }] — де були і що обрали.
+// Кількість слів з підпису тексту: «17.2К сл» → 17200.
+function words(w) {
+  const m = w.meta.match(/([\d.]+)(К?) сл/);
+  return m ? parseFloat(m[1]) * (m[2] ? 1000 : 1) : 0;
+}
+
+// Шлях: [{ node, option, auto }] — де були і що обрали. auto — пройдено само (лишався один варіант).
 let treePath = [];
+let treeKeep = null;
 
-const visibleOptions = (node) => TREE[node].options.filter((opt) => !opt.adult || isAdult);
+// Пул з тегів: тексти, в яких є хоч один обраний тег. Нічого не обрано — шукаємо серед усіх.
+const treeTags = new Set();
+const inPool = (key) => treeTags.size === 0 || WORKS[key].tropes.some((t) => treeTags.has(t));
+
+// Вік і фільтр часу — з відповідей на шляху.
+function refreshFilters() {
+  isAdult = treePath.some((step) => step.option.setAdult);
+  const timed = treePath.find((step) => step.option.keep);
+  treeKeep = timed ? timed.option.keep : null;
+}
+
+// Варіант лишається, якщо за ним є хоч один текст з пулу, що проходить вік і фільтр часу.
+// Дивимось так, ніби цю відповідь уже дано: adult — вік, keep — фільтр часу на цьому шляху.
+function reachable(opt, adult = isAdult, keep = treeKeep) {
+  if ("setAdult" in opt) adult = opt.setAdult;
+  if (opt.keep) keep = opt.keep;
+  if (opt.adult && !adult) return false;
+  if (opt.work) return inPool(opt.work) && (!keep || keep(WORKS[opt.work]));
+  return TREE[opt.next].options.some((o) => reachable(o, adult, keep));
+}
+
+// Питання про вік не обрізаємо і не проходимо само: відповідає завжди людина.
+// Якщо для неї нічого нема — дерево покаже «під ці теги тут нічого нема».
+const visibleOptions = (node) => TREE[node].options.some((o) => "setAdult" in o)
+  ? TREE[node].options
+  : TREE[node].options.filter((o) => reachable(o));
+
+// Питання з одним варіантом не питаємо — проходимо самі.
+function autoAdvance() {
+  while (true) {
+    const last = treePath[treePath.length - 1];
+    if (last && last.option.work) return;
+    const node = treeNode();
+    const opts = visibleOptions(node);
+    if (opts.length !== 1) return;
+    treePath.push({ node, option: opts[0], auto: true });
+    refreshFilters();
+  }
+}
 
 function treeNode() {
   const last = treePath[treePath.length - 1];
@@ -103,11 +144,16 @@ function treeNode() {
 // По вже обраній гілці можна клікнути ще раз і звернути в інший бік з того місця.
 // scroll: false — тільки намалювати (при завантаженні сторінки).
 function renderWalk(scroll = true) {
-  const levels = treePath.map((step, depth) => treeLevel(step.node, depth, step.option));
+  let num = 0;
+  const levels = treePath.flatMap((step, depth) => step.auto ? [] : [treeLevel(step.node, depth, step.option, ++num)]);
   const last = treePath[treePath.length - 1];
   const workKey = last && last.option.work;
 
-  if (!workKey) levels.push(treeLevel(treeNode(), treePath.length, null));
+  if (!workKey && visibleOptions(treeNode()).length) levels.push(treeLevel(treeNode(), treePath.length, null, ++num));
+  else if (!workKey) levels.push(el("div", { class: "level" },
+    el("div", { class: "node node--empty", "data-node": "" }, "Під ці теги тут нічого нема"),
+    el("button", { class: "link", onClick: scrollToTags }, "обрати інші теги ↑"),
+  ));
   else levels.push(el("div", { class: "level" },
     el("div", { class: "leaf", "data-node": "" },
       cover({ src: coverSrc(workKey), label: "", adult: WORKS[workKey].adult }),
@@ -123,10 +169,11 @@ function renderWalk(scroll = true) {
   if (scroll) $("t-tree").lastElementChild.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
-function treeLevel(node, depth, chosen) {
+// depth — місце в treePath (куди повертатись при кліку), num — номер на екрані.
+function treeLevel(node, depth, chosen, num) {
   return el("div", { class: "level" },
     el("div", { class: "node", "data-node": "" },
-      el("span", { class: "node__num" }, pad(depth + 1)),
+      el("span", { class: "node__num" }, pad(num)),
       TREE[node].text,
     ),
     el("div", { class: "branches" },
@@ -176,29 +223,67 @@ function drawLinks() {
 function treeChoose(depth, node, option) {
   treePath = treePath.slice(0, depth);
   treePath.push({ node, option });
-  isAdult = treePath.some((step) => step.option.setAdult);
+  refreshFilters();
+  autoAdvance();
   renderWalk();
 }
 
 function treeBack() {
-  if (treePath.length === 0) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-  treePath.pop();
-  isAdult = treePath.some((step) => step.option.setAdult);
+  // Знімаємо останню свою відповідь разом з усім, що пройшлося після неї само.
+  if (!treePath.some((step) => !step.auto)) { scrollToTags(); return; }
+  while (treePath.length && treePath.pop().auto);
+  refreshFilters();
+  autoAdvance();
   renderWalk();
 }
 
 /* Події */
 
+/* Теги */
+
+function renderChips() {
+  const count = (trope) => Object.values(WORKS).filter((w) => !w.draft && w.tropes.includes(trope)).length;
+  $("t-chips").replaceChildren(...Object.entries(TROPES).filter(([, t]) => t.tag).map(([trope, t]) =>
+    el("button", {
+      class: "chip",
+      "aria-pressed": String(treeTags.has(trope)),
+      onClick: () => toggleTag(trope),
+    }, t.tag, el("span", { class: "chip__count" }, count(trope)))
+  ));
+  $("t-pool").textContent = treeTags.size
+    ? `у пулі ${Object.keys(WORKS).filter((k) => !WORKS[k].draft && inPool(k)).length} з ${Object.values(WORKS).filter((w) => !w.draft).length} текстів`
+    : "нічого не обрано — шукатимемо серед усього";
+}
+
+// Інший пул — дерево починаємо спочатку.
+function toggleTag(trope) {
+  if (treeTags.has(trope)) treeTags.delete(trope);
+  else treeTags.add(trope);
+  renderChips();
+  treePath = [];
+  refreshFilters();
+  autoAdvance();
+  renderWalk(false);
+}
+
+function scrollToTags() {
+  $("tree-tags").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 function treeStart() {
   treePath = [];
-  isAdult = false;
+  refreshFilters();
+  autoAdvance();
   renderWalk(false);
   $("tree-walk").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-$("t-start").addEventListener("click", treeStart);
+$("t-start").addEventListener("click", scrollToTags);
+$("t-go").addEventListener("click", treeStart);
 $("t-back").addEventListener("click", treeBack);
-$("t-restart").addEventListener("click", treeStart);
+$("t-restart").addEventListener("click", scrollToTags);
 window.addEventListener("resize", () => drawLinks());
 
+renderChips();
+autoAdvance();
 renderWalk(false);

@@ -11,7 +11,23 @@ const SERIES = {
   car: { title: "Для машини 2009", parts: ["M"], soon: ["M2"] },
 };
 
-// Тексти. link — посилання, series — ключ із SERIES.
+// Тропи. tag — підпис у виборі тегів перед деревом (тропи без tag там не показуємо),
+// more — підпис рядка «ще …» під результатом.
+const TROPES = {
+  space: { tag: "космос", more: "ще про космос" },
+  doctor: { tag: "лікарі", more: "ще про лікарів" },
+  omegaverse: { tag: "омегаверс", more: "ще омегаверс" },
+  older: { tag: "різниця у віці", more: "ще де він старший" },
+  historical: { tag: "історичне", more: "ще історичне" },
+  holiday: { tag: "святковий настрій", more: "ще різдвяне" },
+  hp: { tag: "Гаррі Поттер", more: "ще з Гаррі Поттера" },
+  humor: { tag: "гумор", more: "ще смішне" },
+  playboy: { more: "ще про бабіїв" },
+  dead: { more: "ще де він не зовсім живий" },
+  soulmates: { more: "ще про соулмейтів" },
+};
+
+// Тексти. link — посилання, series — ключ із SERIES, tropes — ключі з TROPES.
 // draft — чернетка: у результат не потрапляє, в серії показується як «скоро». fandom — для фанфіків.
 const WORKS = {
   LR: {
@@ -20,6 +36,7 @@ const WORKS = {
     rel: "Ж/Ч, Джен", genre: "Історичний, Повсякденність",
     blurb: "Десь є й інший засніжений Київ, і там у кімнаті тихо. Там Григорій клеїть кораблики, щоб не думати.",
     tags: ["Ангст", "Зима", "Друга світова війна"],
+    tropes: ["doctor", "older", "historical", "holiday"],
     series: "letters", link: "https://novelklo.com/book/1958",
   },
   LA: {
@@ -28,6 +45,7 @@ const WORKS = {
     rel: "Джен", genre: "Історичний, Ангст",
     blurb: "до якого дому я б не прийшов — я зайду в нього лише задля блага хворого",
     tags: ["1940-і", "Історичний сетинг", "Медицина"],
+    tropes: ["doctor", "older", "historical"],
     series: "letters", link: "https://novelklo.com/book/1060",
   },
   M: {
@@ -36,6 +54,7 @@ const WORKS = {
     rel: "Ж/Ч", genre: "Романтика, Повсякденність",
     blurb: "Женя дивилась тікток, де дівчата розбирали, як розпізнати, що мужик тебе клеїть. По всіх пунктах виходило, що Гриша її клеїть.",
     tags: ["UST", "Різниця в віці"],
+    tropes: ["doctor", "older"],
     series: "car", link: "https://novelklo.com/book/1972",
   },
   SN: {
@@ -44,6 +63,7 @@ const WORKS = {
     rel: "Ж/Ч", genre: "Містика",
     blurb: "Григорій сидів на верхньому майданчику сходів, звісивши одну ногу між прутами поруччя. Далеко ходити він не любив: за старою залізницею стежки плуталися, а люди носили власні обличчя в руках.",
     tags: ["2000-ті"],
+    tropes: ["doctor", "older", "dead"],
     series: "selo", link: "https://novelklo.com/book/1782",
   },
   SR: {
@@ -52,6 +72,7 @@ const WORKS = {
     rel: "Ж/Ч", genre: "Флаф, Містика",
     blurb: "Темніє о четвертій. О четвертій, щодня, Женя вмикає світло й бачить у шибці Григорієве справжнє відбиття, з порожніми очницями, і так буде до березня.",
     tags: ["2000-ті"],
+    tropes: ["doctor", "older", "dead", "holiday"],
     series: "selo", link: "https://novelklo.com/book/1948",
   },
   SN2: {
@@ -60,6 +81,7 @@ const WORKS = {
     rel: "Ж/Ч", genre: "Містика, Детектив",
     blurb: "— Завтра я тебе до Мухіна поведу. Оформлювать він тебе не буде, але ключі від моргу дасть.",
     tags: [],
+    tropes: ["doctor", "older", "dead"],
     series: "selo", adult: true, draft: true, link: "https://novelklo.com/book/1937",
   },
   M2: {
@@ -68,6 +90,7 @@ const WORKS = {
     rel: "Ж/Ч", genre: "Еротика, Омегаверс",
     blurb: "Женя забула омежі супресори. По дорозі з Мюнхена у неї починається тічка.",
     tags: ["Перший раз", "Альфа/Омега"],
+    tropes: ["doctor", "older", "omegaverse"],
     series: "car", adult: true, draft: true, link: "https://novelklo.com/book/2036",
   },
   YU: {
@@ -76,6 +99,7 @@ const WORKS = {
     rel: "Ж/Ч", genre: "Комедія, Повсякденність",
     blurb: "Чи був Юра козлом?",
     tags: ["2000-ті"],
+    tropes: ["playboy", "humor"],
     link: "https://novelklo.com/book/679",
   },
   MN: {
@@ -84,6 +108,7 @@ const WORKS = {
     rel: "Ж/Ч", genre: "Повсякденність, Психологічний",
     blurb: "Оксана лежала на ліжку і дивилась в екран телевізора, нічого не бачачи, і думала зовсім беззв'язно: у нього сивина, раніше не було.",
     tags: ["2000-ті", "Поліцейський"],
+    tropes: ["older"],
     adult: true, link: "https://novelklo.com/book/680",
   },
   K: {
@@ -92,6 +117,7 @@ const WORKS = {
     rel: "Ж/Ч", genre: "Еротика",
     blurb: "Без романтики. Більше порно, ніж сюжету. Ти сама обрала.",
     tags: ["Альфа/Омега", "Без романтики"],
+    tropes: ["omegaverse"],
     adult: true, link: "https://novelklo.com/book/1478",
   },
   MB: {
@@ -100,6 +126,7 @@ const WORKS = {
     rel: "", genre: "Антиутопія, Наукова фантастика",
     blurb: "Хай завжди буде сонце, хай завжди буде небо, хай завжди поруч буде нестерпний Ензо, хай завжди буде зелено-блакитна планета, навіть якщо на ній більше не буде нас.",
     tags: ["Внутрішній монолог"],
+    tropes: ["doctor", "space", "soulmates"],
     link: "https://novelklo.com/book/692",
   },
   V: {
@@ -108,6 +135,7 @@ const WORKS = {
     rel: "Ж/Ч", genre: "Наукова фантастика, Повсякденність",
     blurb: "Мітка — оптимальне потомство, здоров'я колонії, довгострокова гарантія виживання популяції.",
     tags: ["Soulmate"],
+    tropes: ["doctor", "space", "soulmates"],
     link: "https://novelklo.com/book/681",
   },
   Z: {
@@ -116,6 +144,7 @@ const WORKS = {
     rel: "Ж/Ч", genre: "Історичний",
     blurb: "Богдан Хмельницький довіряє тільки своїй жінці.",
     tags: ["Драббл"],
+    tropes: ["historical"],
     link: "https://novelklo.com/book/689",
   },
   G: {
@@ -124,6 +153,7 @@ const WORKS = {
     rel: "Сіріус Блек +5 · Мульті", genre: "Ангст",
     blurb: "Холодний океан тихо розбивається о скелі і дзвенять, ударяючись о камінь, кайдани. Сиріус вдячний Азкабану.",
     tags: ["Збірка"],
+    tropes: ["playboy", "hp"],
     fandom: "Harry Potter", link: "https://novelklo.com/book/645",
   },
   I: {
@@ -132,6 +162,7 @@ const WORKS = {
     rel: "Сіріус Блек/Німфадора Тонкс · Ж/Ч", genre: "Ангст",
     blurb: "Tonks can't remember the last time she has seen him truly happy.",
     tags: ["Шлюб за домовленістю"],
+    tropes: ["older", "playboy", "hp"],
     adult: true, fandom: "Harry Potter", link: "https://novelklo.com/book/647",
   },
   A: {
@@ -140,6 +171,7 @@ const WORKS = {
     rel: "Герміона Ґрейнджер +3 · Ж/Ч", genre: "Ангст",
     blurb: "Знову б'ється скло і зростається під неслухняною паличкою. Зневіра пронизує будинок, вплітається в кожну шторку.",
     tags: [],
+    tropes: ["older", "hp"],
     fandom: "Harry Potter", link: "https://novelklo.com/book/646",
   },
 };
@@ -382,6 +414,17 @@ function renderWork(key, runnerKey) {
   $("r-facts").hidden = facts.length === 0;
 
   $("r-tags").replaceChildren(...w.tags.map((t) => el("span", { class: "tag" }, t)));
+
+  // «Ще про лікарів: …» — інші готові тексти з тим самим тропом (до трьох на троп).
+  const others = (trope) => Object.entries(WORKS)
+    .filter(([k, o]) => k !== key && !o.draft && (!o.adult || isAdult) && o.tropes.includes(trope))
+    .slice(0, 3);
+  $("r-tropes").replaceChildren(...w.tropes
+    .map((trope) => [trope, others(trope)])
+    .filter(([, list]) => list.length)
+    .map(([trope, list]) => el("p", {}, `${TROPES[trope].more}: `,
+      ...list.flatMap(([, o], n) => [n ? ", " : null, el("a", { href: o.link }, o.title)]),
+    )));
 
   renderSeries(key, runnerKey);
 }
