@@ -20,7 +20,7 @@ const WORKS = {
     rel: "Ж/Ч, Джен", genre: "Історичний, Повсякденність",
     blurb: "Десь є й інший засніжений Київ, і там у кімнаті тихо. Там Григорій клеїть кораблики, щоб не думати.",
     tags: ["Ангст", "Зима", "Друга світова війна"],
-    series: "letters", link: "#",
+    series: "letters", link: "https://novelklo.com/book/1958",
   },
   LA: {
     title: "40 листів (від А до Я)",
@@ -28,7 +28,7 @@ const WORKS = {
     rel: "Джен", genre: "Історичний, Ангст",
     blurb: "до якого дому я б не прийшов — я зайду в нього лише задля блага хворого",
     tags: ["1940-і", "Історичний сетинг", "Медицина"],
-    series: "letters", link: "#",
+    series: "letters", link: "https://novelklo.com/book/1060",
   },
   M: {
     title: "«Для машини 2009»",
@@ -44,7 +44,7 @@ const WORKS = {
     rel: "Ж/Ч", genre: "Містика",
     blurb: "Григорій сидів на верхньому майданчику сходів, звісивши одну ногу між прутами поруччя. Далеко ходити він не любив: за старою залізницею стежки плуталися, а люди носили власні обличчя в руках.",
     tags: ["2000-ті"],
-    series: "selo", link: "#",
+    series: "selo", link: "https://novelklo.com/book/1782",
   },
   SR: {
     title: "село, нелюди — різдво",
@@ -52,7 +52,7 @@ const WORKS = {
     rel: "Ж/Ч", genre: "Флаф, Містика",
     blurb: "Темніє о четвертій. О четвертій, щодня, Женя вмикає світло й бачить у шибці Григорієве справжнє відбиття, з порожніми очницями, і так буде до березня.",
     tags: ["2000-ті"],
-    series: "selo", link: "#",
+    series: "selo", link: "https://novelklo.com/book/1948",
   },
   SN2: {
     title: "село, нелюди — 2",
@@ -60,7 +60,7 @@ const WORKS = {
     rel: "Ж/Ч", genre: "Містика, Детектив",
     blurb: "— Завтра я тебе до Мухіна поведу. Оформлювать він тебе не буде, але ключі від моргу дасть.",
     tags: [],
-    series: "selo", adult: true, draft: true, link: "#",
+    series: "selo", adult: true, draft: true, link: "https://novelklo.com/book/1937",
   },
   M2: {
     title: "«Для машини 2009» —",
@@ -68,7 +68,7 @@ const WORKS = {
     rel: "Ж/Ч", genre: "Еротика, Омегаверс",
     blurb: "Женя забула омежі супресори. По дорозі з Мюнхена у неї починається тічка.",
     tags: ["Перший раз", "Альфа/Омега"],
-    series: "car", adult: true, draft: true, link: "#",
+    series: "car", adult: true, draft: true, link: "https://novelklo.com/book/2036",
   },
   YU: {
     title: "Юрчику, не морозь сі",
@@ -76,7 +76,7 @@ const WORKS = {
     rel: "Ж/Ч", genre: "Комедія, Повсякденність",
     blurb: "Чи був Юра козлом?",
     tags: ["2000-ті"],
-    link: "#",
+    link: "https://novelklo.com/book/679",
   },
   MN: {
     title: "У нас в Мінську…",
@@ -84,7 +84,7 @@ const WORKS = {
     rel: "Ж/Ч", genre: "Повсякденність, Психологічний",
     blurb: "Оксана лежала на ліжку і дивилась в екран телевізора, нічого не бачачи, і думала зовсім беззв'язно: у нього сивина, раніше не було.",
     tags: ["2000-ті", "Поліцейський"],
-    adult: true, link: "#",
+    adult: true, link: "https://novelklo.com/book/680",
   },
   K: {
     title: "#кінктобер-2026",
@@ -92,7 +92,7 @@ const WORKS = {
     rel: "Ж/Ч", genre: "Еротика",
     blurb: "Без романтики. Більше порно, ніж сюжету. Ти сама обрала.",
     tags: ["Альфа/Омега", "Без романтики"],
-    adult: true, link: "#",
+    adult: true, link: "https://novelklo.com/book/1478",
   },
   MB: {
     title: "Mi bezonas vin",
@@ -100,7 +100,7 @@ const WORKS = {
     rel: "", genre: "Антиутопія, Наукова фантастика",
     blurb: "Хай завжди буде сонце, хай завжди буде небо, хай завжди поруч буде нестерпний Ензо, хай завжди буде зелено-блакитна планета, навіть якщо на ній більше не буде нас.",
     tags: ["Внутрішній монолог"],
-    link: "#",
+    link: "https://novelklo.com/book/692",
   },
   V: {
     title: "Венера виконує бажання через задній шлюз",
@@ -108,7 +108,7 @@ const WORKS = {
     rel: "Ж/Ч", genre: "Наукова фантастика, Повсякденність",
     blurb: "Мітка — оптимальне потомство, здоров'я колонії, довгострокова гарантія виживання популяції.",
     tags: ["Soulmate"],
-    link: "#",
+    link: "https://novelklo.com/book/681",
   },
   Z: {
     title: "Зевесова сила",
@@ -116,7 +116,7 @@ const WORKS = {
     rel: "Ж/Ч", genre: "Історичний",
     blurb: "Богдан Хмельницький довіряє тільки своїй жінці.",
     tags: ["Драббл"],
-    link: "#",
+    link: "https://novelklo.com/book/689",
   },
   G: {
     title: "Grim, old place",
@@ -124,7 +124,7 @@ const WORKS = {
     rel: "Сіріус Блек +5 · Мульті", genre: "Ангст",
     blurb: "Холодний океан тихо розбивається о скелі і дзвенять, ударяючись о камінь, кайдани. Сиріус вдячний Азкабану.",
     tags: ["Збірка"],
-    fandom: "Harry Potter", link: "#",
+    fandom: "Harry Potter", link: "https://novelklo.com/book/645",
   },
   I: {
     title: "Introspection",
@@ -132,7 +132,7 @@ const WORKS = {
     rel: "Сіріус Блек/Німфадора Тонкс · Ж/Ч", genre: "Ангст",
     blurb: "Tonks can't remember the last time she has seen him truly happy.",
     tags: ["Шлюб за домовленістю"],
-    adult: true, fandom: "Harry Potter", link: "#",
+    adult: true, fandom: "Harry Potter", link: "https://novelklo.com/book/647",
   },
   A: {
     title: "Acedia",
@@ -140,7 +140,7 @@ const WORKS = {
     rel: "Герміона Ґрейнджер +3 · Ж/Ч", genre: "Ангст",
     blurb: "Знову б'ється скло і зростається під неслухняною паличкою. Зневіра пронизує будинок, вплітається в кожну шторку.",
     tags: [],
-    fandom: "Harry Potter", link: "#",
+    fandom: "Harry Potter", link: "https://novelklo.com/book/646",
   },
 };
 
