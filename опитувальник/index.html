@@ -15,12 +15,12 @@
     <!-- Старт -->
     <section class="screen start" id="screen-start">
       <div class="start__text">
-        <p class="kicker">опитувальник · 10 питань</p>
+        <p class="kicker">опитувальник · дерево</p>
         <h1 class="start__title">Який текст тобі підійде</h1>
-        <p class="start__lead">Десять питань, одна відповідь. Чесно відповідай, бо я все бачу.</p>
+        <p class="start__lead">Кілька питань, одна відповідь. Чесно відповідай, бо я все бачу.</p>
         <div class="start__actions">
-          <button class="btn btn--primary" id="start">Почати →</button>
-          <button class="link" data-go="characters">хто такі Женя і Гриша</button>
+          <button class="btn btn--primary" id="t-start">Почати →</button>
+          <a class="link" href="list.html">звичайний опитувальник</a>
         </div>
         <div class="stats">
           <span><b id="stat-works"></b>текстів</span>
@@ -31,63 +31,38 @@
       <div class="start__covers" id="start-covers" aria-hidden="true"></div>
     </section>
 
-    <!-- Питання -->
-    <section class="screen question" id="screen-question" hidden>
-      <div class="question__side">
-        <button class="link link--muted" id="back">← назад</button>
-        <div class="question__num" id="q-num" aria-hidden="true"></div>
-        <p class="kicker" id="q-counter"></p>
-        <h2 class="question__title" id="q-text"></h2>
-        <div class="dots" id="q-steps" aria-hidden="true"></div>
+    <!-- Дерево -->
+    <section class="walk" id="tree-walk">
+      <div class="walk__head">
+        <button class="link link--muted" id="t-back">← назад</button>
+        <span class="mono muted">● одразу текст · по пройденій гілці можна звернути</span>
       </div>
-      <div class="question__list">
-        <div class="options" id="q-options" role="radiogroup"></div>
-        <div class="question__foot">
-          <span class="mono muted">одна відповідь · без «залежить»</span>
-          <button class="btn btn--primary" id="next" disabled>Далі →</button>
-        </div>
+      <div class="walk__box" id="t-walkbox">
+        <svg class="walk__links" id="t-links" aria-hidden="true"></svg>
+        <div class="walk__tree" id="t-tree"></div>
       </div>
-    </section>
 
-    <!-- Результат -->
-    <section class="screen result" id="screen-result" hidden>
-      <p class="kicker">тобі підійде</p>
-      <div class="card result__main">
-        <div class="cover cover--big" id="r-cover"></div>
-        <div class="result__body">
-          <h2 class="result__title" id="r-title"></h2>
-          <p class="mono accent" id="r-meta"></p>
-          <dl class="facts" id="r-facts"></dl>
-          <p class="result__blurb" id="r-blurb"></p>
-          <div class="tags" id="r-tags"></div>
-          <a class="btn btn--primary" id="r-link" href="#">Читати →</a>
+      <div class="result" id="t-result" hidden>
+        <p class="kicker">гілка привела до</p>
+        <div class="card result__main">
+          <div class="cover cover--big" id="r-cover"></div>
+          <div class="result__body">
+            <h2 class="result__title" id="r-title"></h2>
+            <p class="mono accent" id="r-meta"></p>
+            <dl class="facts" id="r-facts"></dl>
+            <p class="result__blurb" id="r-blurb"></p>
+            <div class="tags" id="r-tags"></div>
+            <a class="btn btn--primary" id="r-link" href="#">Читати →</a>
+          </div>
         </div>
-      </div>
-      <div class="result__extra">
-        <div class="card side" id="r-heroes"></div>
         <div class="card side" id="r-series"></div>
-      </div>
-      <button class="link link--muted" id="restart">пройти ще раз</button>
-    </section>
-
-    <!-- Герої -->
-    <section class="screen characters" id="screen-characters" hidden>
-      <div class="characters__head">
-        <p class="kicker">герої</p>
-        <h1 class="characters__title">Женя і Гриша</h1>
-        <p class="characters__lead">Різні роки, різні міста, іноді хтось із них мертвий.</p>
-      </div>
-      <div class="constants" id="c-constants"></div>
-      <div class="worlds" id="c-worlds"></div>
-      
-      <div class="characters__actions">
-        <button class="btn btn--primary" id="c-start">Знайти свій текст →</button>
-        <button class="link link--muted" data-go="start">на початок</button>
+        <button class="link link--muted" id="t-restart">пройти ще раз</button>
       </div>
     </section>
 
   </main>
 
   <script src="quiz.js"></script>
+  <script src="tree.js"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Тест картинок</title>
+  <title>Тест обкладинок</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400;1,7..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -19,22 +19,18 @@
     .test__file { font-family: var(--mono); font-size: 11px; color: var(--muted); word-break: break-all; }
     .test__file--ok { color: var(--accent); }
     .test__file--bad { color: #b3261e; }
-    .test__sizes { display: flex; gap: 10px; align-items: center; }
   </style>
 </head>
 <body>
   <main class="page test">
     <div>
       <p class="kicker">тест · <a href="./">до опитувальника</a></p>
-      <h1>Обкладинки і герої</h1>
+      <h1>Обкладинки</h1>
       <p class="muted" id="t-summary"></p>
     </div>
 
     <h2>Обкладинки</h2>
     <div class="test__covers" id="t-covers"></div>
-
-    <h2>Герої</h2>
-    <div class="worlds" id="t-worlds"></div>
   </main>
 
   <script src="quiz.js"></script>
@@ -69,26 +65,8 @@
       );
     }));
 
-    $("t-worlds").replaceChildren(...Object.entries(WORLDS).map(([worldKey, world]) =>
-      el("div", { class: "card world" },
-        el("p", { class: "mono" }, `${worldKey} · ${world.place}`),
-        el("h2", {}, world.title),
-        el("div", { class: "world__pair" },
-          ...world.heroes.map((h) => el("div", { class: "hero" },
-            avatar(h),
-            el("div", {},
-              el("b", {}, h.age ? `${h.name}, ${h.age}` : h.name),
-              el("br"),
-              el("span", {}, h.note),
-              el("div", { class: "test__sizes" }, avatar(h, true), fileLabel(avatarSrc(h.name))),
-            ),
-          )),
-        ),
-      )
-    ));
-
     function summary() {
-      const total = covers.length + Object.values(WORLDS).reduce((n, w) => n + w.heroes.length, 0);
+      const total = covers.length;
       $("t-summary").textContent = `Усього картинок: ${total} · без файлу: ${missing}`;
     }
     summary();

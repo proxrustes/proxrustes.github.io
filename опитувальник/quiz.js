@@ -1,60 +1,8 @@
 // Картинки. Обкладинка — images/covers/<ключ>.png, напр. SN.png.
-// Аватарка — images/avatars/<файл>.png за ім'ям героя (див. AVATARS), однакова в усіх світах.
-// Нема файлу — замість обкладинки заглушка, замість аватарки перша літера імені.
+// Нема файлу — замість обкладинки заглушка.
 const COVERS_DIR = "images/covers/";
-const AVATARS_DIR = "images/avatars/";
-
-// Аватарки: ім'я героя → файл без .png.
-const AVATARS = {
-  "Женя": "Zh",
-  "Марина": "Ma",
-  "Григорій": "Gr",
-};
 
 const coverSrc = (key) => `${COVERS_DIR}${key}.png`;
-const avatarSrc = (name) => (AVATARS[name] ? `${AVATARS_DIR}${AVATARS[name]}.png` : "");
-
-// Герої. Кожен світ — одна версія Жені і Гриші.
-const WORLDS = {
-  letters: {
-    title: "40 листів",
-    place: "Київ · 1932–1945",
-    diff: "Різниця: 4 роки · разом з 1932",
-    first: "LA",
-    heroes: [
-      { name: "Марина", age: "1914 р. н.", note: "Колись була Женею. Донька Коротичів, яка сама пішла з дому з валізою." },
-      { name: "Григорій", age: "1910 р. н.", note: "Студент-медик, потім військовий хірург. Клеїть кораблики, щоб не думати." },
-    ],
-  },
-  selo: {
-    title: "село, нелюди",
-    place: "село → Оболонь · 2000-ні",
-    diff: "Різниця: одна війна і одна смерть",
-    first: "SN",
-    heroes: [
-      { name: "Женя", age: "", note: "Двохтисячні, «прикинь», «капець». Знайшла його могилу випадково." },
-      { name: "Григорій", age: "", note: "Капітан медслужби. Мертвий з сорокових. «Голубонько», «їй-богу».", dead: true },
-    ],
-  },
-  car: {
-    title: "Для машини 2009",
-    place: "Берлін → Мюнхен · 2023",
-    diff: "Різниця: 15 років · разом у машині 8 годин",
-    first: "M",
-    heroes: [
-      { name: "Женя", age: "21", note: "З Оболоні, ембедед-розробниця в Берліні. Клубна гвинтівка, тонкі цигарки, мама на відео о восьмій." },
-      { name: "Григорій", age: "36", note: "Анестезіолог із Харкова. Дружина Марина, донька Аня, сірий «Пассат»." },
-    ],
-  },
-};
-
-// Що в них однакове в усіх світах.
-const CONSTANTS = [
-  { when: "завжди", text: "Він лікар. Хірург, судмедексперт або анестезіолог." },
-  { when: "завжди", text: "Він старший. Іноді на чотири роки, іноді на п'ятнадцять, іноді на війну." },
-  { when: "завжди", text: "Вона киянка. І каже «шо»." },
-  { when: "часто", text: "Десь поруч є донька Аня." },
-];
 
 // Серії. parts — тексти серії по порядку; soon — чернетки (ключі з WORKS, 18+ показуємо лише дорослим).
 const SERIES = {
@@ -63,7 +11,7 @@ const SERIES = {
   car: { title: "Для машини 2009", parts: ["M"], soon: ["M2"] },
 };
 
-// Тексти. link — посилання, series — ключ із SERIES, world — ключ із WORLDS.
+// Тексти. link — посилання, series — ключ із SERIES.
 // draft — чернетка: у результат не потрапляє, в серії показується як «скоро». fandom — для фанфіків.
 const WORKS = {
   LR: {
@@ -72,7 +20,7 @@ const WORKS = {
     rel: "Ж/Ч, Джен", genre: "Історичний, Повсякденність",
     blurb: "Десь є й інший засніжений Київ, і там у кімнаті тихо. Там Григорій клеїть кораблики, щоб не думати.",
     tags: ["Ангст", "Зима", "Друга світова війна"],
-    series: "letters", world: "letters", link: "#",
+    series: "letters", link: "#",
   },
   LA: {
     title: "40 листів (від А до Я)",
@@ -80,7 +28,7 @@ const WORKS = {
     rel: "Джен", genre: "Історичний, Ангст",
     blurb: "до якого дому я б не прийшов — я зайду в нього лише задля блага хворого",
     tags: ["1940-і", "Історичний сетинг", "Медицина"],
-    series: "letters", world: "letters", link: "#",
+    series: "letters", link: "#",
   },
   M: {
     title: "«Для машини 2009»",
@@ -88,7 +36,7 @@ const WORKS = {
     rel: "Ж/Ч", genre: "Романтика, Повсякденність",
     blurb: "Женя дивилась тікток, де дівчата розбирали, як розпізнати, що мужик тебе клеїть. По всіх пунктах виходило, що Гриша її клеїть.",
     tags: ["UST", "Різниця в віці"],
-    series: "car", world: "car", link: "https://novelklo.com/book/1972",
+    series: "car", link: "https://novelklo.com/book/1972",
   },
   SN: {
     title: "село, нелюди",
@@ -96,7 +44,7 @@ const WORKS = {
     rel: "Ж/Ч", genre: "Містика",
     blurb: "Григорій сидів на верхньому майданчику сходів, звісивши одну ногу між прутами поруччя. Далеко ходити він не любив: за старою залізницею стежки плуталися, а люди носили власні обличчя в руках.",
     tags: ["2000-ті"],
-    series: "selo", world: "selo", link: "#",
+    series: "selo", link: "#",
   },
   SR: {
     title: "село, нелюди — різдво",
@@ -104,7 +52,7 @@ const WORKS = {
     rel: "Ж/Ч", genre: "Флаф, Містика",
     blurb: "Темніє о четвертій. О четвертій, щодня, Женя вмикає світло й бачить у шибці Григорієве справжнє відбиття, з порожніми очницями, і так буде до березня.",
     tags: ["2000-ті"],
-    series: "selo", world: "selo", link: "#",
+    series: "selo", link: "#",
   },
   SN2: {
     title: "село, нелюди — 2",
@@ -112,7 +60,7 @@ const WORKS = {
     rel: "Ж/Ч", genre: "Містика, Детектив",
     blurb: "— Завтра я тебе до Мухіна поведу. Оформлювать він тебе не буде, але ключі від моргу дасть.",
     tags: [],
-    series: "selo", world: "selo", adult: true, draft: true, link: "#",
+    series: "selo", adult: true, draft: true, link: "#",
   },
   M2: {
     title: "«Для машини 2009» —",
@@ -120,7 +68,7 @@ const WORKS = {
     rel: "Ж/Ч", genre: "Еротика, Омегаверс",
     blurb: "Женя забула омежі супресори. По дорозі з Мюнхена у неї починається тічка.",
     tags: ["Перший раз", "Альфа/Омега"],
-    series: "car", world: "car", adult: true, draft: true, link: "#",
+    series: "car", adult: true, draft: true, link: "#",
   },
   YU: {
     title: "Юрчику, не морозь сі",
@@ -262,12 +210,10 @@ const QUESTIONS = [
   {
     text: "Ідеальний чоловік у книжці",
     options: [
-      { label: "старший, втомлений, якому довіряєш", add: ["M", "LA", "LR"] },
-      { label: "козел, але смішний", add: ["YU"] },
-      { label: "мент із сивиною, якої раніше не було", add: ["MN"] },
-      { label: "той, хто дивиться з темряви", add: ["SN"] },
-      { label: "нестерпний, але один на всю планету", add: ["MB", "V"] },
-      { label: "Сіріус Блек", add: ["G", "I"] },
+      { label: "старший, з яким спокійно", add: ["M", "LA", "LR"] },
+      { label: "смішний і трохи козел", add: ["YU"] },
+      { label: "похмурий, з важким минулим", add: ["MN", "G", "I"] },
+      { label: "той, з ким вічно сваришся", add: ["MB", "V"] },
       { label: "мені не потрібен чоловік", add: ["A", "Z"] },
     ],
   },
@@ -281,27 +227,6 @@ const QUESTIONS = [
       { label: "щоб доля, соулмейти, назавжди", add: ["V", "MB"] },
     ],
   },
-  {
-    text: "Де б ти хотіла застрягти на ніч?",
-    options: [
-      { label: "у шпиталі, в сорок третьому", add: ["LA"] },
-      { label: "на Подолі в комендантську годину", add: ["LR"] },
-      { label: "в «Пассаті» на автобані під зливою", add: ["M"] },
-      { label: "у селі, де люди носять обличчя в руках", add: ["SN"] },
-      { label: "на космічній станції", add: ["V", "MB"] },
-      { label: "на площі Гриммо", add: ["G", "A"] },
-      { label: "у мінській ментівці", add: ["MN"] },
-    ],
-  },
-  {
-    text: "Який у тебе зимовий настрій?",
-    options: [
-      { label: "Різдво, але щоб боляче", add: ["LR"] },
-      { label: "Різдво, але тепло і трохи моторошно", add: ["SR"] },
-      { label: "не нагадуй мені про зиму", add: ["M", "K"] },
-      { label: "я в Азкабані, в мене завжди зима", add: ["G"] },
-    ],
-  },
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -309,7 +234,6 @@ const screens = {
   start: $("screen-start"),
   question: $("screen-question"),
   result: $("screen-result"),
-  characters: $("screen-characters"),
 };
 
 let answers = [];
@@ -340,20 +264,6 @@ function cover({ src, label, adult, big }) {
     };
     img.src = src;
   }
-  return node;
-}
-
-// Як і з обкладинкою: поки файл не завантажився — перша літера імені.
-function avatar(hero, small) {
-  const src = avatarSrc(hero.name);
-  const node = el("div", { class: `avatar${small ? " avatar--sm" : ""}${hero.dead ? " avatar--dead" : ""}` }, hero.name[0]);
-  if (!src) return node;
-  const img = new Image();
-  img.onload = () => {
-    node.style.backgroundImage = `url("${src}")`;
-    node.textContent = "";
-  };
-  img.src = src;
   return node;
 }
 
@@ -452,7 +362,14 @@ function renderResult() {
   // «А ще…» — найкращий текст не з тієї самої серії: серію й так видно поруч.
   const runnerKey = ranked.slice(1).find((key) => !w.series || WORKS[key].series !== w.series);
 
-  $("r-cover").replaceWith(Object.assign(cover({ src: coverSrc(winnerKey), label: "", adult: w.adult, big: true }), { id: "r-cover" }));
+  renderWork(winnerKey, runnerKey);
+  show("result");
+}
+
+// Картка тексту на екрані результату (її ж використовує tree.js).
+function renderWork(key, runnerKey) {
+  const w = WORKS[key];
+  $("r-cover").replaceWith(Object.assign(cover({ src: coverSrc(key), label: "", adult: w.adult, big: true }), { id: "r-cover" }));
   $("r-title").textContent = w.title;
   $("r-meta").textContent = w.meta;
   $("r-blurb").textContent = w.blurb;
@@ -466,29 +383,7 @@ function renderResult() {
 
   $("r-tags").replaceChildren(...w.tags.map((t) => el("span", { class: "tag" }, t)));
 
-  renderHeroes(w);
-  renderSeries(winnerKey, runnerKey);
-  show("result");
-}
-
-function renderHeroes(work) {
-  const box = $("r-heroes");
-  const world = WORLDS[work.world];
-  box.hidden = !world;
-  if (!world) { box.replaceChildren(); return; }
-
-  box.replaceChildren(
-    el("p", { class: "kicker" }, "герої"),
-    ...world.heroes.map((h) => el("div", { class: "hero" },
-      avatar(h),
-      el("div", {},
-        el("b", {}, h.age ? `${h.name}, ${h.age}` : h.name),
-        el("br"),
-        el("span", {}, h.note),
-      ),
-    )),
-    el("button", { class: "link", onClick: () => openCharacters() }, "усі версії Жені і Гриші →"),
-  );
+  renderSeries(key, runnerKey);
 }
 
 function renderSeries(key, runnerKey) {
@@ -537,37 +432,8 @@ function renderSeries(key, runnerKey) {
   box.replaceChildren(
     el("p", { class: "kicker" }, `серія «${ser.title}» · ${pos} з ${total}`),
     el("div", { class: `series-covers${total === 2 ? " series-covers--2" : ""}` }, ...parts),
-    also,
+    ...(also ? [also] : []),
   );
-}
-
-/* Герої */
-
-function openCharacters() {
-  $("c-constants").replaceChildren(...CONSTANTS.map((c) =>
-    el("div", { class: "constant" }, el("span", { class: "mono" }, c.when), el("span", {}, c.text))
-  ));
-
-  $("c-worlds").replaceChildren(...Object.entries(WORLDS).map(([worldKey, world]) =>
-    el("div", { class: "card world" },
-      el("p", { class: "mono" }, world.place),
-      el("h2", {}, world.title),
-      el("div", { class: "world__pair" },
-        ...world.heroes.map((h) => el("div", { class: "hero" },
-          avatar(h, true),
-          el("div", {},
-            el("b", {}, h.age ? `${h.name}, ${h.age}` : h.name),
-            el("br"),
-            el("span", {}, h.note),
-          ),
-        )),
-      ),
-      el("p", { class: "world__diff" }, world.diff),
-      el("a", { class: "link", href: WORKS[world.first].link }, "читати →"),
-    )
-  ));
-
-  show("characters");
 }
 
 /* Події */
@@ -578,20 +444,12 @@ function startQuiz() {
   renderQuestion();
 }
 
+// Події списку — лише на list.html; шапку з обкладинками малюємо, де вона є.
 // Без екранів (напр. test.html) лише даємо дані й помічники.
-if (screens.start) {
+if (screens.question) {
   $("start").addEventListener("click", startQuiz);
-  $("c-start").addEventListener("click", startQuiz);
   $("next").addEventListener("click", next);
   $("back").addEventListener("click", back);
   $("restart").addEventListener("click", () => show("start"));
-
-  document.querySelectorAll("[data-go]").forEach((node) => {
-    node.addEventListener("click", () => {
-      if (node.dataset.go === "characters") openCharacters();
-      else show(node.dataset.go);
-    });
-  });
-
-  renderStart();
 }
+if ($("start-covers")) renderStart();
