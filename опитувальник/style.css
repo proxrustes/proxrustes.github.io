@@ -293,8 +293,7 @@ a:hover { color: var(--accent-dark); }
 .side { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
 .side[hidden] { display: none; }
 
-.series-covers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.series-covers--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.series-covers { display: grid; grid-template-columns: repeat(auto-fill, 150px); gap: 20px; }
 
 .part { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit; }
 .part .cover { width: 100%; font-size: 12px; }

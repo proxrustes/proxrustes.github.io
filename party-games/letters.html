@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Слова на букву</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <main class="game">
+    <header class="game__head">
+      <a class="back" href="index.html">← усі ігри</a>
+      <h1 class="game__title">Слова на букву</h1>
+    </header>
+
+    <section class="panel panel--left">
+      <div class="panel__row">
+        <h2 class="panel__label">Теми</h2>
+        <button class="link-btn" id="edit-topics">змінити</button>
+      </div>
+      <ol class="topics" id="topics"></ol>
+
+      <div class="picker" id="picker" hidden>
+        <p class="picker__count"><b id="picked-count">0</b> / 8 обрано</p>
+        <div class="picker__chips" id="chips"></div>
+        <div class="picker__foot">
+          <button class="link-btn" id="random-topics">випадкові 8</button>
+          <button class="btn-done" id="done-topics">Готово</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel--right">
+      <h2 class="panel__label">Буква</h2>
+      <div class="letter" id="letter">?</div>
+      <button class="btn-roll" id="roll">Крутити букву</button>
+      <p class="hint">або натисни пробіл</p>
+    </section>
+  </main>
+
+  <script>
+    const ALL_TOPICS = [
+      'країна', 'місто', 'знаменитість', 'орудіє убійства', 'орган', 'причина розлучення', 'професія', 'тварина',
+      'страва', 'напій', 'бренд', 'фільм або серіал', 'мультперсонаж', 'одяг', 'рослина', 'хвороба',
+      'ім\'я', 'привід не прийти на роботу', 'що лежить у сумочці', 'місце для побачення'
+    ];
+    const PICK = 8;
+    // Ь and letters almost no word starts with are left out
+    const LETTERS = 'АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЮЯ'.replace(/[ҐИЇЙЩ]/g, '').split('');
+
+    const $ = id => document.getElementById(id);
+
+    let topics = ALL_TOPICS.slice(0, PICK);
+    try {
+      const saved = JSON.parse(localStorage.getItem('letters-topics'));
+      if (Array.isArray(saved) && saved.length === PICK && saved.every(t => ALL_TOPICS.includes(t))) topics = saved;
+    } catch (e) {}
+    let draft = [];
+
+    function renderTopics() {
+      $('topics').innerHTML = topics.map(t => `<li>${t}</li>`).join('');
+    }
+
+    function renderChips() {
+      $('chips').innerHTML = ALL_TOPICS.map(t => {
+        const on = draft.includes(t);
+        const off = !on && draft.length >= PICK;
+        return `<button class="chip${on ? ' is-on' : ''}" data-t="${t}"${off ? ' disabled' : ''}>${t}</button>`;
+      }).join('');
+      $('picked-count').textContent = draft.length;
+      $('done-topics').disabled = draft.length !== PICK;
+    }
+
+    function openPicker(open) {
+      $('picker').hidden = !open;
+      $('topics').hidden = open;
+      $('edit-topics').hidden = open;
+      if (open) { draft = [...topics]; renderChips(); }
+    }
+
+    $('edit-topics').addEventListener('click', () => openPicker(true));
+    $('chips').addEventListener('click', e => {
+      const b = e.target.closest('.chip');
+      if (!b) return;
+      const t = b.dataset.t;
+      draft = draft.includes(t) ? draft.filter(x => x !== t) : [...draft, t];
+      renderChips();
+    });
+    $('random-topics').addEventListener('click', () => {
+      draft = [...ALL_TOPICS].sort(() => Math.random() - 0.5).slice(0, PICK);
+      renderChips();
+    });
+    $('done-topics').addEventListener('click', () => {
+      // keep the original list order so the numbering feels stable
+      topics = ALL_TOPICS.filter(t => draft.includes(t));
+      try { localStorage.setItem('letters-topics', JSON.stringify(topics)); } catch (e) {}
+      renderTopics();
+      openPicker(false);
+    });
+
+    renderTopics();
+
+    let rolling = false;
+    let deck = [];
+
+    function nextLetter() {
+      if (!deck.length) deck = [...LETTERS].sort(() => Math.random() - 0.5);
+      return deck.pop();
+    }
+
+    function roll() {
+      if (rolling) return;
+      rolling = true;
+      $('roll').disabled = true;
+      const el = $('letter');
+      el.classList.remove('is-final');
+      let n = 0;
+      const spin = setInterval(() => {
+        el.textContent = LETTERS[Math.floor(Math.random() * LETTERS.length)];
+        if (++n >= 14) {
+          clearInterval(spin);
+          el.textContent = nextLetter();
+          el.classList.add('is-final');
+          rolling = false;
+          $('roll').disabled = false;
+          $('roll').textContent = 'Нова буква';
+        }
+      }, 60);
+    }
+
+    $('roll').addEventListener('click', roll);
+    document.addEventListener('keydown', e => {
+      if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); roll(); }
+    });
+  </script>
+</body>
+</html>

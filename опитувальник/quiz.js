@@ -473,8 +473,8 @@ function renderSeries(key, runnerKey) {
 
   box.hidden = false;
   box.replaceChildren(
-    el("p", { class: "kicker" }, `серія «${ser.title}» · ${pos} з ${total}`),
-    el("div", { class: `series-covers${total === 2 ? " series-covers--2" : ""}` }, ...parts),
+    el("p", { class: "kicker" }, `серія «${ser.title}» · ${pos}/${total}`),
+    el("div", { class: "series-covers" }, ...parts),
     ...(also ? [also] : []),
   );
 }
