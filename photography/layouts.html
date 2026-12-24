@@ -1,0 +1,44 @@
+d<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Photography Layouts</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" type="text/css" href="../styles/themes/neobrutalism.css" />
+  <link rel="stylesheet" type="text/css" href="../styles/posts.css" />
+  <link rel="stylesheet" type="text/css" href="../styles/layouts.css" />
+</head>
+
+<body>
+  <nav class="layout-switcher">
+    <button data-layout="series">1 · Series strips</button>
+    <button data-layout="justified">2 · Justified rows</button>
+    <button data-layout="editorial">3 · Editorial</button>
+    <button data-layout="book">4 · Photobook</button>
+    <button data-layout="filter">5 · Filter grid</button>
+  </nav>
+  <div class="main-content">
+    <div id="gallery"></div>
+  </div>
+  <footer>
+    <h3>NASTYA KUDRIAVTSEVA</h3>
+    <p>instagram: @dee_teppich</p>
+  </footer>
+  <script src="../scripts/populate-photos.js"></script>
+  <script src="../scripts/gallery-layouts.js"></script>
+  <script>
+    function show(name) {
+      if (!Layouts[name]) name = "series";
+      document.querySelectorAll(".layout-switcher button").forEach(b =>
+        b.classList.toggle("active", b.dataset.layout === name));
+      renderLayout("gallery", name);
+      history.replaceState(null, "", "#" + name);
+    }
+    document.querySelectorAll(".layout-switcher button").forEach(b =>
+      b.addEventListener("click", () => show(b.dataset.layout)));
+    show(location.hash.slice(1));
+  </script>
+</body>
+
+</html>

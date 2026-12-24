@@ -9,8 +9,6 @@ const Photos = {
   events: {
     "'Book of Sirens' play": [
       { src: "../images/events/1.jpg", alt: "Doomer Photo 3", w: 1920, h: 1080 },
-      { src: "../images/events/bs-3.jpg", alt: "Doomer Photo 3", w: 1920, h: 1080 },
-      { src: "../images/events/2.jpg", alt: "Doomer Photo 3", w: 1920, h: 1080 },
 
     ],
     "'Kurs Valüt' concert": [
@@ -135,6 +133,33 @@ const Photos = {
     ]
   }
 };
+
+// Photos shown on photography/index.html, in order (paths inside images/, pick them with photography/picker.html)
+const GallerySelection = [
+  "conceptual/1/nps-3.jpg",
+  "conceptual/1/nps-4.jpg",
+  "conceptual/1/nps-7.jpg",
+  "conceptual/1/nps-1.jpg",
+  "conceptual/R/photo_2024-07-20_11-48-32.jpg",
+  "conceptual/billiard/v-portrait-1.jpg",
+  "conceptual/liza akimova/P1150014.jpg",
+  "conceptual/marshes/marshes-2.jpg",
+  "conceptual/masha/P1120970.jpg",
+  "conceptual/playground/6.jpg",
+  "events/1.jpg",
+  "lovestory/1/P1090673.jpg",
+  "lovestory/1/P1090792.jpg",
+  "lovestory/1/sd-1.jpg",
+  "lovestory/1/P1090465.jpg",
+  "lovestory/1/P1090209.jpg",
+  "lovestory/1/P1090757.jpg",
+  "lovestory/KO/P1110650.jpg",
+  "lovestory/KO/P1110137.jpg",
+  "lovestory/KO/P1110393.jpg",
+  "portrait/2.jpg",
+  "nature/field/P1100943.JPG",
+];
+
 // Column widths from .masonry-grid breakpoints in styles/posts.css
 const SIZES = "(max-width: 480px) 100vw, (max-width: 768px) 50vw, (max-width: 1100px) 33vw, 25vw";
 
@@ -142,25 +167,23 @@ function populateMasonry(containerId) {
   const container = document.getElementById(containerId);
   container.innerHTML = "";
 
-  const seen = new Set();
-  for (const category of ['conceptual', 'lovestory', 'events', 'locations', 'family']) {
-    for (const photos of Object.values(Photos[category] || {})) {
-      photos.forEach(photo => {
-        if (seen.has(photo.src) || photo.src.includes('COMING SOON')) return;
-        seen.add(photo.src);
-        const full = encodeURI(photo.src);
-        const thumb = full.replace("../images/", "../images/thumbs/");
-        const thumbW = Math.min(photo.w, 800);
-        const loading = seen.size <= 4 ? 'fetchpriority="high"' : 'loading="lazy"';
-        container.insertAdjacentHTML("beforeend", `
-          <div class="masonry-item">
-            <a href="${full}" target="_blank">
-              <img src="${thumb}" srcset="${thumb} ${thumbW}w, ${full} ${photo.w}w" sizes="${SIZES}"
-                width="${photo.w}" height="${photo.h}" alt="${photo.alt}" decoding="async" ${loading}>
-            </a>
-          </div>
-        `);
-      });
-    }
-  }
+  const bySrc = {};
+  Object.values(Photos).forEach(series => Object.values(series).flat().forEach(p => bySrc[p.src] = p));
+
+  GallerySelection.forEach((path, i) => {
+    const photo = bySrc["../images/" + path];
+    if (!photo) return console.warn("Not in Photos:", path);
+    const full = encodeURI(photo.src);
+    const thumb = full.replace("../images/", "../images/thumbs/");
+    const thumbW = Math.min(photo.w, 800);
+    const loading = i < 4 ? 'fetchpriority="high"' : 'loading="lazy"';
+    container.insertAdjacentHTML("beforeend", `
+      <div class="masonry-item">
+        <a href="${full}" target="_blank">
+          <img src="${thumb}" srcset="${thumb} ${thumbW}w, ${full} ${photo.w}w" sizes="${SIZES}"
+            width="${photo.w}" height="${photo.h}" alt="${photo.alt}" decoding="async" ${loading}>
+        </a>
+      </div>
+    `);
+  });
 }
