@@ -183,13 +183,22 @@ const WORKS = {
     tropes: ["older", "hp"],
     fandom: "Harry Potter", link: "https://novelklo.com/book/646",
   },
+  GR: {
+    title: "гріммо",
+    meta: "фанфік · Harry Potter · драббли · скоро",
+    rel: "", genre: "",
+    blurb: "",
+    tags: ["Драббли"],
+    tropes: ["older", "hp"],
+    fandom: "Harry Potter", link: "",
+  },
 };
 
 // Порядок при нічиїй: хто вище, той виграє.
-const PRIORITY = ["LR", "M", "SN", "LA", "SR", "SN2", "YU", "MB", "V", "G", "A", "MN", "I", "K", "SO", "Z"];
+const PRIORITY = ["LR", "M", "SN", "LA", "SR", "SN2", "YU", "MB", "V", "G", "A", "MN", "I", "K", "SO", "GR", "Z"];
 
 // Тексти за довжиною. Хто має більше часу, тому підходять і коротші — тому списки додаються.
-const KETTLE = ["Z", "SR", "SO"];
+const KETTLE = ["Z", "SR", "SO", "GR"];
 const COFFEE = ["LR", "SN2", "MB", "V", "A", "I", "MN", "K"];
 const EVENING = ["M", "YU", "G", "LA"];
 const SERIAL = ["SN"];
@@ -227,7 +236,7 @@ const QUESTIONS = [
       { label: "двохтисячні: «Нокіа», пуховик, маршрутка", add: ["SN", "SR", "SN2", "YU", "MN"] },
       { label: "2023: автобан, «Лідл», магнітола на диски", add: ["M", "SO"] },
       { label: "майбутнє, якого краще б не було", add: ["MB", "V"] },
-      { label: "XVII століття або Гоґвартс", add: ["Z", "G", "I", "A"] },
+      { label: "XVII століття або Гоґвартс", add: ["Z", "G", "I", "A", "GR"] },
     ],
   },
   {
