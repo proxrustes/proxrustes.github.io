@@ -16,6 +16,10 @@ footer{
   margin-bottom: 10px;
 }
 
+.masonry-item a {
+  display: block;
+}
+
 .masonry-item img {
   display: block;
   width: 100%;

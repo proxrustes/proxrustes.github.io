@@ -7,8 +7,8 @@ const TREE = {
     text: "Скільки в тебе часу?",
     options: [
       { label: "поки закипить чайник", keep: (w) => words(w) < 1000, next: "age" },
-      { label: "на одну каву", keep: (w) => words(w) >= 1000 && words(w) <= 5000, next: "age" },
-      { label: "цілий вечір або більше", keep: (w) => words(w) > 5000, next: "age" },
+      { label: "на одну каву", keep: (w) => words(w) <= 5000, next: "age" },
+      { label: "цілий вечір або більше", next: "age" },
     ],
   },
   age: {
@@ -60,6 +60,7 @@ const TREE = {
     text: "Що хочеш відчути?",
     options: [
       { label: "щоб мурашки по спині", work: "SN" },
+      { label: "детектив і ключі від моргу", work: "SN2" },
       { label: "щось різдвяне", work: "SR" },
       { label: "поіржати", work: "YU" },
       { label: "почервоніти", work: "MN", adult: true },
@@ -70,6 +71,7 @@ const TREE = {
     options: [
       { label: "щоб напруга, але ніхто нікого не торкається", work: "M" },
       { label: "без романтики, одразу до справи", work: "K", adult: true },
+      { label: "вірші про еміграцію, трохи хтиві", work: "SO", adult: true },
     ],
   },
   future: {

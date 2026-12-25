@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Photo Picker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" type="text/css" href="../styles/themes/neobrutalism.css" />
+  <style>
+    .picker-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      background: var(--bg-color);
+      border-bottom: 3px solid var(--border-color);
+    }
+
+    .picker-bar strong {
+      margin-right: auto;
+    }
+
+    .picker-bar button {
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      background: var(--surface-color);
+      color: var(--text-color);
+      padding: 0.3rem 0.8rem;
+      border: 3px solid var(--border-color);
+      box-shadow: 4px 4px 0px var(--border-color);
+    }
+
+    .picker-bar button:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px var(--border-color);
+    }
+
+    #json {
+      width: calc(100% - 40px);
+      margin: 12px 20px 0;
+      height: 110px;
+      font: 0.8rem monospace;
+      padding: 8px;
+      border: 3px solid var(--border-color);
+      background: var(--surface-color);
+      color: var(--text-color);
+    }
+
+    .folder h2 {
+      margin: 30px 20px 12px;
+      font-size: 1.1rem;
+    }
+
+    .folder-grid {
+      column-width: 220px;
+      column-gap: 10px;
+      margin: 0 20px;
+    }
+
+    .pick {
+      position: relative;
+      display: block;
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 0;
+      cursor: pointer;
+      break-inside: avoid;
+      border: 3px solid var(--border-color);
+      background: var(--muted-bg);
+    }
+
+    .pick img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .pick:not(.selected) img {
+      opacity: 0.75;
+    }
+
+    .pick.selected {
+      outline: 5px solid var(--accent-color);
+      outline-offset: -2px;
+    }
+
+    .pick .num, .pick .tag {
+      position: absolute;
+      font-weight: 900;
+      font-size: 0.8rem;
+      border: 2px solid var(--border-color);
+      padding: 0 0.4rem;
+    }
+
+    .pick .num {
+      top: 6px;
+      left: 6px;
+      background: var(--accent-color);
+      color: var(--text-inverse);
+    }
+
+    .pick:not(.selected) .num {
+      display: none;
+    }
+
+    .pick .tag {
+      top: 6px;
+      right: 6px;
+      background: var(--highlight-bg);
+      color: var(--text-color);
+    }
+
+    .pick .name {
+      display: block;
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      text-align: left;
+      background: var(--surface-color);
+      color: var(--text-color);
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 480px) {
+      .folder-grid { column-width: 140px; margin: 0 16px; }
+      .picker-bar { padding: 10px 16px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="picker-bar">
+    <strong id="count">0 selected</strong>
+    <button id="select-gallery">Select current gallery</button>
+    <button id="clear">Clear</button>
+    <button id="copy">Copy JSON</button>
+    <button id="download">Download JSON</button>
+  </div>
+  <textarea id="json" readonly></textarea>
+  <div id="folders"></div>
+
+  <script src="../scripts/populate-photos.js"></script>
+  <script src="../scripts/all-photos.js"></script>
+  <script>
+    const STORAGE_KEY = "photo-picker-selection";
+    const inGallery = new Set(GallerySelection);
+    const known = new Set(AllPhotos.map(p => p.path));
+    let selected = [];
+    try {
+      selected = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").filter(p => known.has(p));
+    } catch (e) {}
+
+    // Group by folder
+    const folders = {};
+    AllPhotos.forEach(p => {
+      const folder = p.path.includes("/") ? p.path.slice(0, p.path.lastIndexOf("/")) : "(root)";
+      (folders[folder] = folders[folder] || []).push(p);
+    });
+
+    document.getElementById("folders").innerHTML = Object.entries(folders).map(([folder, photos]) => `
+      <section class="folder">
+        <h2>${folder} · ${photos.length}</h2>
+        <div class="folder-grid">${photos.map(p => `
+          <button class="pick" data-path="${p.path}" title="${p.path}">
+            <span class="num"></span>
+            <img src="../images/thumbs/${encodeURI(p.path)}" width="${p.w}" height="${p.h}" alt="" loading="lazy" decoding="async">
+            ${inGallery.has(p.path) ? '<span class="tag">in gallery</span>' : ""}
+            <span class="name">${p.path.split("/").pop()}</span>
+          </button>`).join("")}
+        </div>
+      </section>`).join("");
+
+    function update() {
+      document.querySelectorAll(".pick").forEach(el => {
+        const i = selected.indexOf(el.dataset.path);
+        el.classList.toggle("selected", i >= 0);
+        el.querySelector(".num").textContent = i + 1;
+      });
+      document.getElementById("count").textContent = `${selected.length} of ${AllPhotos.length} selected`;
+      document.getElementById("json").value = JSON.stringify(selected, null, 2);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(selected)); } catch (e) {}
+    }
+
+    document.getElementById("folders").addEventListener("click", e => {
+      const pick = e.target.closest(".pick");
+      if (!pick) return;
+      const path = pick.dataset.path;
+      selected = selected.includes(path) ? selected.filter(p => p !== path) : [...selected, path];
+      update();
+    });
+
+    document.getElementById("select-gallery").addEventListener("click", () => {
+      selected = [...new Set([...selected, ...AllPhotos.map(p => p.path).filter(p => inGallery.has(p))])];
+      update();
+    });
+
+    document.getElementById("clear").addEventListener("click", () => {
+      if (selected.length && confirm(`Clear ${selected.length} selected photos?`)) {
+        selected = [];
+        update();
+      }
+    });
+
+    document.getElementById("copy").addEventListener("click", async e => {
+      const json = document.getElementById("json");
+      try {
+        await navigator.clipboard.writeText(json.value);
+      } catch (err) {
+        json.select();
+        document.execCommand("copy");
+      }
+      e.target.textContent = "Copied!";
+      setTimeout(() => e.target.textContent = "Copy JSON", 1200);
+    });
+
+    document.getElementById("download").addEventListener("click", () => {
+      const blob = new Blob([document.getElementById("json").value + "\n"], { type: "application/json" });
+      const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "selected-photos.json" });
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    update();
+  </script>
+</body>
+
+</html>

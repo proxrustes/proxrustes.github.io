@@ -7,7 +7,7 @@ const coverSrc = (key) => `${COVERS_DIR}${key}.png`;
 // Серії. parts — тексти серії по порядку; soon — чернетки (ключі з WORKS, 18+ показуємо лише дорослим).
 const SERIES = {
   letters: { title: "40 листів", parts: ["LA", "LR"] },
-  selo: { title: "село, нелюди", parts: ["SN", "SR"], soon: ["SN2"] },
+  selo: { title: "село, нелюди", parts: ["SN", "SR", "SN2"] },
   car: { title: "Для машини 2009", parts: ["M"], soon: ["M2"] },
 };
 
@@ -77,12 +77,12 @@ const WORKS = {
   },
   SN2: {
     title: "село, нелюди — 2",
-    meta: "чернетка · 0 розд · 0 сл",
+    meta: "в роботі · 1 розд · 1.6К сл",
     rel: "Ж/Ч", genre: "Містика, Детектив",
     blurb: "— Завтра я тебе до Мухіна поведу. Оформлювать він тебе не буде, але ключі від моргу дасть.",
     tags: [],
     tropes: ["doctor", "older", "dead"],
-    series: "selo", adult: true, draft: true, link: "https://novelklo.com/book/1937",
+    series: "selo", link: "https://novelklo.com/book/1937",
   },
   M2: {
     title: "«Для машини 2009» —",
@@ -92,6 +92,15 @@ const WORKS = {
     tags: ["Перший раз", "Альфа/Омега"],
     tropes: ["doctor", "older", "omegaverse"],
     series: "car", adult: true, draft: true, link: "https://novelklo.com/book/2036",
+  },
+  SO: {
+    title: "солянка",
+    meta: "завершено · вірші · 20 розд · 293 сл",
+    rel: "Ж/Ч, Ч/Ч +2", genre: "Романтика, Повсякденність",
+    blurb: "емігрантська, хтива та містична лірика",
+    tags: ["Еміграція", "Німеччина", "А/О", "Еротика"],
+    tropes: ["omegaverse"],
+    adult: true, link: "",
   },
   YU: {
     title: "Юрчику, не морозь сі",
@@ -177,7 +186,13 @@ const WORKS = {
 };
 
 // Порядок при нічиїй: хто вище, той виграє.
-const PRIORITY = ["LR", "M", "SN", "LA", "SR", "YU", "MB", "V", "G", "A", "MN", "I", "K", "Z"];
+const PRIORITY = ["LR", "M", "SN", "LA", "SR", "SN2", "YU", "MB", "V", "G", "A", "MN", "I", "K", "SO", "Z"];
+
+// Тексти за довжиною. Хто має більше часу, тому підходять і коротші — тому списки додаються.
+const KETTLE = ["Z", "SR", "SO"];
+const COFFEE = ["LR", "SN2", "MB", "V", "A", "I", "MN", "K"];
+const EVENING = ["M", "YU", "G", "LA"];
+const SERIAL = ["SN"];
 
 // add — кому +1 бал. keep — категорична відповідь: лишає тільки тексти, для яких keep(w) повертає true.
 const QUESTIONS = [
@@ -199,18 +214,18 @@ const QUESTIONS = [
   {
     text: "Скільки в тебе часу?",
     options: [
-      { label: "поки закипить чайник", add: ["Z", "SR"] },
-      { label: "на одну каву", add: ["LR", "MB", "V", "A", "I", "MN"] },
-      { label: "цілий вечір", add: ["M", "YU", "G", "LA"] },
-      { label: "мені треба серіал, щоб на тиждень", add: ["SN"] },
+      { label: "поки закипить чайник", add: KETTLE },
+      { label: "на одну каву", add: [...KETTLE, ...COFFEE] },
+      { label: "цілий вечір", add: [...KETTLE, ...COFFEE, ...EVENING] },
+      { label: "мені треба серіал, щоб на тиждень", add: [...KETTLE, ...COFFEE, ...EVENING, ...SERIAL] },
     ],
   },
   {
     text: "Яке десятиліття пахне тобі домом?",
     options: [
       { label: "сорокові: махорка, бинти, світломаскування", add: ["LA", "LR"] },
-      { label: "двохтисячні: «Нокіа», пуховик, маршрутка", add: ["SN", "SR", "YU", "MN"] },
-      { label: "2023: автобан, «Лідл», магнітола на диски", add: ["M"] },
+      { label: "двохтисячні: «Нокіа», пуховик, маршрутка", add: ["SN", "SR", "SN2", "YU", "MN"] },
+      { label: "2023: автобан, «Лідл», магнітола на диски", add: ["M", "SO"] },
       { label: "майбутнє, якого краще б не було", add: ["MB", "V"] },
       { label: "XVII століття або Гоґвартс", add: ["Z", "G", "I", "A"] },
     ],
@@ -220,8 +235,8 @@ const QUESTIONS = [
     options: [
       { label: "поплакати", add: ["LA", "LR", "G", "I"] },
       { label: "поіржати", add: ["YU", "SR"] },
-      { label: "щоб мурашки по спині", add: ["SN", "MB"] },
-      { label: "почервоніти", add: ["M", "K", "MN"] },
+      { label: "щоб мурашки по спині", add: ["SN", "SN2", "MB"] },
+      { label: "почервоніти", add: ["M", "K", "MN", "SO"] },
       { label: "щось тепле під ковдрою", add: ["SR", "V", "LR"] },
     ],
   },
@@ -230,7 +245,7 @@ const QUESTIONS = [
     options: [
       { label: "паперовий кораблик", add: ["LR"] },
       { label: "ялинка-ароматизатор «Sounds Fresh»", add: ["M"] },
-      { label: "вовча шерсть на сходах", add: ["SN", "SR"] },
+      { label: "вовча шерсть на сходах", add: ["SN", "SR", "SN2"] },
       { label: "кошик Windows 98", add: ["YU"] },
       { label: "старий телевізор і ковзани", add: ["MN"] },
       { label: "касета", add: ["G"] },
@@ -254,7 +269,7 @@ const QUESTIONS = [
     options: [
       { label: "нуль, дайте джен", add: ["LA", "LR", "A", "Z"] },
       { label: "щоб напруга, але ніхто нікого не торкається", add: ["M"] },
-      { label: "романтика, але через біль", add: ["I", "MN", "SN"] },
+      { label: "романтика, але через біль", add: ["I", "MN", "SN", "SN2"] },
       { label: "без романтики, одразу до справи", add: ["K"] },
       { label: "щоб доля, соулмейти, назавжди", add: ["V", "MB"] },
     ],
