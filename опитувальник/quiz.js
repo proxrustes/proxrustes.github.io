@@ -2,18 +2,23 @@
 // Нема файлу — замість обкладинки заглушка.
 const COVERS_DIR = "images/covers/";
 
-const coverSrc = (key) => `${COVERS_DIR}${key}.png`;
+// cover у тексті — ключ чужої обкладинки, якщо беремо не свою.
+const coverSrc = (key) => `${COVERS_DIR}${WORKS[key].cover || key}.png`;
 
 // Серії. parts — тексти серії по порядку; soon — чернетки (ключі з WORKS, 18+ показуємо лише дорослим).
 const SERIES = {
   letters: { title: "40 листів", parts: ["LA", "LR"] },
-  selo: { title: "село, нелюди", parts: ["SN", "SR", "SN2"] },
+  selo: { title: "село, нелюди", parts: ["SN", "SR"] },
   car: { title: "Для машини 2009", parts: ["M"], soon: ["M2"] },
 };
 
 // Тропи. tag — підпис у виборі тегів перед деревом (тропи без tag там не показуємо),
 // more — підпис рядка «ще …» під результатом.
+// main — основна категорія (у каталозі окремий рядок), решта — теги за настроєм.
 const TROPES = {
+  realism: { tag: "реалізм", main: true, more: "ще реалізм" },
+  mystic: { tag: "містика", main: true, more: "ще містика" },
+  scifi: { tag: "фантастика", main: true, more: "ще фантастика" },
   space: { tag: "космос", more: "ще про космос" },
   doctor: { tag: "лікарі", more: "ще про лікарів" },
   omegaverse: { tag: "омегаверс", more: "ще омегаверс" },
@@ -29,14 +34,16 @@ const TROPES = {
 
 // Тексти. link — посилання, series — ключ із SERIES, tropes — ключі з TROPES.
 // draft — чернетка: у результат не потрапляє, в серії показується як «скоро». fandom — для фанфіків.
+// subs — субтитри в телевізорі каталогу; новий рядок (\n) — новий титр. Порожньо — іде опис (blurb).
 const WORKS = {
   LR: {
     title: "40 листів — різдво",
     meta: "в роботі · 3 розд · 1.5К сл",
     rel: "Ж/Ч, Джен", genre: "Історичний, Повсякденність",
     blurb: "Десь є й інший засніжений Київ, і там у кімнаті тихо. Там Григорій клеїть кораблики, щоб не думати.",
+    subs: "",
     tags: ["Ангст", "Зима", "Друга світова війна"],
-    tropes: ["doctor", "older", "historical", "holiday"],
+    tropes: ["doctor", "older", "historical", "holiday", "realism"],
     series: "letters", link: "https://novelklo.com/book/1958",
   },
   LA: {
@@ -44,8 +51,9 @@ const WORKS = {
     meta: "завершено · 22 розд · 2.1К сл",
     rel: "Джен", genre: "Історичний, Ангст",
     blurb: "до якого дому я б не прийшов — я зайду в нього лише задля блага хворого",
+    subs: "",
     tags: ["1940-і", "Історичний сетинг", "Медицина"],
-    tropes: ["doctor", "older", "historical"],
+    tropes: ["doctor", "older", "historical", "realism"],
     series: "letters", link: "https://novelklo.com/book/1060",
   },
   M: {
@@ -53,42 +61,37 @@ const WORKS = {
     meta: "завершено · 4 розд · 12.9К сл",
     rel: "Ж/Ч", genre: "Романтика, Повсякденність",
     blurb: "Женя дивилась тікток, де дівчата розбирали, як розпізнати, що мужик тебе клеїть. По всіх пунктах виходило, що Гриша її клеїть.",
+    subs: "",
     tags: ["UST", "Різниця в віці"],
-    tropes: ["doctor", "older"],
+    tropes: ["doctor", "older", "realism"],
     series: "car", link: "https://novelklo.com/book/1972",
   },
   SN: {
     title: "село, нелюди",
     meta: "в роботі · 9 розд · 17.2К сл",
     rel: "Ж/Ч", genre: "Містика",
-    blurb: "Григорій сидів на верхньому майданчику сходів, звісивши одну ногу між прутами поруччя. Далеко ходити він не любив: за старою залізницею стежки плуталися, а люди носили власні обличчя в руках.",
+    blurb: "Частина 1: Жені двадцять п'ять, вона ніяк не знайде собі нормального мужика. За 800 гривень на місяць знімає однушку в селі. До однушки додається лікар Григорій, який помер у 1950х.\n\n Частина 2: В оболонському відділі міліції, який займається потойбічними справами, спився судмедексперт. Григорію пропонують роботу.",
+    subs: "",
     tags: ["2000-ті"],
-    tropes: ["doctor", "older", "dead"],
-    series: "selo", link: "https://novelklo.com/book/1782",
+    tropes: ["doctor", "older", "dead", "mystic"],
+    series: "selo", cover: "SN2", link: "https://novelklo.com/book/1782",
   },
   SR: {
     title: "село, нелюди — різдво",
     meta: "завершено · 1 розд · 653 сл",
     rel: "Ж/Ч", genre: "Флаф, Містика",
     blurb: "Темніє о четвертій. О четвертій, щодня, Женя вмикає світло й бачить у шибці Григорієве справжнє відбиття, з порожніми очницями, і так буде до березня.",
+    subs: "",
     tags: ["2000-ті"],
-    tropes: ["doctor", "older", "dead", "holiday"],
+    tropes: ["doctor", "older", "dead", "holiday", "mystic"],
     series: "selo", link: "https://novelklo.com/book/1948",
-  },
-  SN2: {
-    title: "село, нелюди — 2",
-    meta: "в роботі · 1 розд · 1.6К сл",
-    rel: "Ж/Ч", genre: "Містика, Детектив",
-    blurb: "— Завтра я тебе до Мухіна поведу. Оформлювать він тебе не буде, але ключі від моргу дасть.",
-    tags: [],
-    tropes: ["doctor", "older", "dead"],
-    series: "selo", link: "https://novelklo.com/book/1937",
   },
   M2: {
     title: "«Для машини 2009» —",
     meta: "чернетка · 0 розд · 0 сл",
     rel: "Ж/Ч", genre: "Еротика, Омегаверс",
     blurb: "Женя забула омежі супресори. По дорозі з Мюнхена у неї починається тічка.",
+    subs: "",
     tags: ["Перший раз", "Альфа/Омега"],
     tropes: ["doctor", "older", "omegaverse"],
     series: "car", adult: true, draft: true, link: "https://novelklo.com/book/2036",
@@ -98,8 +101,9 @@ const WORKS = {
     meta: "завершено · вірші · 20 розд · 293 сл",
     rel: "Ж/Ч, Ч/Ч +2", genre: "Романтика, Повсякденність",
     blurb: "емігрантська, хтива та містична лірика",
+    subs: "",
     tags: ["Еміграція", "Німеччина", "А/О", "Еротика"],
-    tropes: ["omegaverse"],
+    tropes: ["omegaverse", "mystic"],
     adult: true, link: "",
   },
   YU: {
@@ -107,8 +111,9 @@ const WORKS = {
     meta: "завершено · 5 розд · 6.9К сл",
     rel: "Ж/Ч", genre: "Комедія, Повсякденність",
     blurb: "Чи був Юра козлом?",
+    subs: "",
     tags: ["2000-ті"],
-    tropes: ["playboy", "humor"],
+    tropes: ["playboy", "humor", "realism"],
     link: "https://novelklo.com/book/679",
   },
   MN: {
@@ -116,8 +121,9 @@ const WORKS = {
     meta: "завершено · 1 розд · 3.1К сл",
     rel: "Ж/Ч", genre: "Повсякденність, Психологічний",
     blurb: "Оксана лежала на ліжку і дивилась в екран телевізора, нічого не бачачи, і думала зовсім беззв'язно: у нього сивина, раніше не було.",
+    subs: "",
     tags: ["2000-ті", "Поліцейський"],
-    tropes: ["older"],
+    tropes: ["older", "realism"],
     adult: true, link: "https://novelklo.com/book/680",
   },
   K: {
@@ -125,6 +131,7 @@ const WORKS = {
     meta: "в роботі · 6 розд · 3.4К сл",
     rel: "Ж/Ч", genre: "Еротика",
     blurb: "Без романтики. Більше порно, ніж сюжету. Ти сама обрала.",
+    subs: "",
     tags: ["Альфа/Омега", "Без романтики"],
     tropes: ["omegaverse"],
     adult: true, link: "https://novelklo.com/book/1478",
@@ -134,8 +141,9 @@ const WORKS = {
     meta: "завершено · 3 розд · 1.9К сл",
     rel: "", genre: "Антиутопія, Наукова фантастика",
     blurb: "Хай завжди буде сонце, хай завжди буде небо, хай завжди поруч буде нестерпний Ензо, хай завжди буде зелено-блакитна планета, навіть якщо на ній більше не буде нас.",
+    subs: "",
     tags: ["Внутрішній монолог"],
-    tropes: ["doctor", "space", "soulmates"],
+    tropes: ["doctor", "space", "soulmates", "scifi"],
     link: "https://novelklo.com/book/692",
   },
   V: {
@@ -143,8 +151,9 @@ const WORKS = {
     meta: "завершено · 1 розд · 2К сл",
     rel: "Ж/Ч", genre: "Наукова фантастика, Повсякденність",
     blurb: "Мітка — оптимальне потомство, здоров'я колонії, довгострокова гарантія виживання популяції.",
+    subs: "",
     tags: ["Soulmate"],
-    tropes: ["doctor", "space", "soulmates"],
+    tropes: ["doctor", "space", "soulmates", "scifi"],
     link: "https://novelklo.com/book/681",
   },
   Z: {
@@ -152,6 +161,7 @@ const WORKS = {
     meta: "завершено · драббл · 182 сл",
     rel: "Ж/Ч", genre: "Історичний",
     blurb: "Богдан Хмельницький довіряє тільки своїй жінці.",
+    subs: "",
     tags: ["Драббл"],
     tropes: ["historical"],
     link: "https://novelklo.com/book/689",
@@ -161,6 +171,7 @@ const WORKS = {
     meta: "фанфік · Harry Potter · 8 розд · 3.2К сл",
     rel: "Сіріус Блек +5 · Мульті", genre: "Ангст",
     blurb: "Холодний океан тихо розбивається о скелі і дзвенять, ударяючись о камінь, кайдани. Сиріус вдячний Азкабану.",
+    subs: "",
     tags: ["Збірка"],
     tropes: ["playboy", "hp"],
     fandom: "Harry Potter", link: "https://novelklo.com/book/645",
@@ -170,6 +181,7 @@ const WORKS = {
     meta: "фанфік · Harry Potter · англійською · 3.3К сл",
     rel: "Сіріус Блек/Німфадора Тонкс · Ж/Ч", genre: "Ангст",
     blurb: "Tonks can't remember the last time she has seen him truly happy.",
+    subs: "",
     tags: ["Шлюб за домовленістю"],
     tropes: ["older", "playboy", "hp"],
     adult: true, fandom: "Harry Potter", link: "https://novelklo.com/book/647",
@@ -179,6 +191,7 @@ const WORKS = {
     meta: "фанфік · Harry Potter · 2.9К сл",
     rel: "Герміона Ґрейнджер +3 · Ж/Ч", genre: "Ангст",
     blurb: "Знову б'ється скло і зростається під неслухняною паличкою. Зневіра пронизує будинок, вплітається в кожну шторку.",
+    subs: "",
     tags: [],
     tropes: ["older", "hp"],
     fandom: "Harry Potter", link: "https://novelklo.com/book/646",
@@ -188,6 +201,7 @@ const WORKS = {
     meta: "фанфік · Harry Potter · драббли · скоро",
     rel: "", genre: "",
     blurb: "",
+    subs: "",
     tags: ["Драббли"],
     tropes: ["older", "hp"],
     fandom: "Harry Potter", link: "",
@@ -195,11 +209,11 @@ const WORKS = {
 };
 
 // Порядок при нічиїй: хто вище, той виграє.
-const PRIORITY = ["LR", "M", "SN", "LA", "SR", "SN2", "YU", "MB", "V", "G", "A", "MN", "I", "K", "SO", "GR", "Z"];
+const PRIORITY = ["LR", "M", "SN", "LA", "SR", "YU", "MB", "V", "G", "A", "MN", "I", "K", "SO", "GR", "Z"];
 
 // Тексти за довжиною. Хто має більше часу, тому підходять і коротші — тому списки додаються.
 const KETTLE = ["Z", "SR", "SO", "GR"];
-const COFFEE = ["LR", "SN2", "MB", "V", "A", "I", "MN", "K"];
+const COFFEE = ["LR", "MB", "V", "A", "I", "MN", "K"];
 const EVENING = ["M", "YU", "G", "LA"];
 const SERIAL = ["SN"];
 
@@ -233,7 +247,7 @@ const QUESTIONS = [
     text: "Яке десятиліття пахне тобі домом?",
     options: [
       { label: "сорокові: махорка, бинти, світломаскування", add: ["LA", "LR"] },
-      { label: "двохтисячні: «Нокіа», пуховик, маршрутка", add: ["SN", "SR", "SN2", "YU", "MN"] },
+      { label: "двохтисячні: «Нокіа», пуховик, маршрутка", add: ["SN", "SR", "YU", "MN"] },
       { label: "2023: автобан, «Лідл», магнітола на диски", add: ["M", "SO"] },
       { label: "майбутнє, якого краще б не було", add: ["MB", "V"] },
       { label: "XVII століття або Гоґвартс", add: ["Z", "G", "I", "A", "GR"] },
@@ -244,7 +258,7 @@ const QUESTIONS = [
     options: [
       { label: "поплакати", add: ["LA", "LR", "G", "I"] },
       { label: "поіржати", add: ["YU", "SR"] },
-      { label: "щоб мурашки по спині", add: ["SN", "SN2", "MB"] },
+      { label: "щоб мурашки по спині", add: ["SN", "MB"] },
       { label: "почервоніти", add: ["M", "K", "MN", "SO"] },
       { label: "щось тепле під ковдрою", add: ["SR", "V", "LR"] },
     ],
@@ -254,7 +268,7 @@ const QUESTIONS = [
     options: [
       { label: "паперовий кораблик", add: ["LR"] },
       { label: "ялинка-ароматизатор «Sounds Fresh»", add: ["M"] },
-      { label: "вовча шерсть на сходах", add: ["SN", "SR", "SN2"] },
+      { label: "вовча шерсть на сходах", add: ["SN", "SR"] },
       { label: "кошик Windows 98", add: ["YU"] },
       { label: "старий телевізор і ковзани", add: ["MN"] },
       { label: "касета", add: ["G"] },
@@ -278,7 +292,7 @@ const QUESTIONS = [
     options: [
       { label: "нуль, дайте джен", add: ["LA", "LR", "A", "Z"] },
       { label: "щоб напруга, але ніхто нікого не торкається", add: ["M"] },
-      { label: "романтика, але через біль", add: ["I", "MN", "SN", "SN2"] },
+      { label: "романтика, але через біль", add: ["I", "MN", "SN"] },
       { label: "без романтики, одразу до справи", add: ["K"] },
       { label: "щоб доля, соулмейти, назавжди", add: ["V", "MB"] },
     ],
@@ -334,7 +348,7 @@ function renderStart() {
   $("stat-works").textContent = Object.values(WORKS).filter((w) => !w.draft).length;
   $("stat-series").textContent = Object.keys(SERIES).length;
   $("start-covers").replaceChildren(
-    ...["LR", "M2", "SN2"].map((key) => cover({ src: coverSrc(key), label: WORKS[key].title }))
+    ...["LR", "M2", "SN"].map((key) => cover({ src: coverSrc(key), label: WORKS[key].title }))
   );
 }
 

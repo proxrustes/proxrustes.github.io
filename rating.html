@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рейтинг</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0b1a;
+    --bg2: #1b1535;
+    --card: rgba(255,255,255,.05);
+    --line: rgba(255,255,255,.09);
+    --text: #f4f1ff;
+    --muted: #9a93b8;
+    --gold: #ffcf4a;
+    --silver: #d7dce6;
+    --bronze: #e39a5b;
+    --row-h: 76px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    background: radial-gradient(1200px 700px at 50% -10%, #3a2a7a 0%, var(--bg2) 40%, var(--bg) 100%) fixed;
+    color: var(--text);
+    font-family: "Unbounded", system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 48px 16px 64px;
+    overflow-x: hidden;
+  }
+  h1 {
+    font-weight: 800;
+    font-size: clamp(28px, 6vw, 52px);
+    letter-spacing: -.02em;
+    background: linear-gradient(90deg, #fff 0%, #c9b8ff 50%, var(--gold) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-align: center;
+  }
+  .sub { color: var(--muted); font-size: 14px; margin: 10px 0 36px; font-family: "JetBrains Mono", monospace; text-align: center; min-height: 1.4em; }
+
+  .board { position: relative; width: min(720px, 100%); height: calc(var(--row-h) * 6); }
+  .row {
+    position: absolute; left: 0; right: 0; top: 0;
+    height: calc(var(--row-h) - 12px);
+    display: grid; grid-template-columns: 52px 1fr 86px; align-items: center; gap: 14px;
+    padding: 0 16px 0 10px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    transition: transform .9s cubic-bezier(.6,-0.25,.3,1.3), opacity .5s, box-shadow .5s, border-color .5s;
+  }
+  .row.in { opacity: 1; }
+  .place {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 18px;
+    background: rgba(255,255,255,.06); color: var(--muted);
+    transform: scale(0); transition: transform .5s cubic-bezier(.3,1.8,.5,1);
+  }
+  .row.ranked .place { transform: scale(1); }
+  .main { min-width: 0; }
+  .name { font-weight: 500; font-size: 17px; margin-bottom: 8px; white-space: nowrap; }
+  .track { height: 10px; border-radius: 99px; background: rgba(255,255,255,.07); overflow: hidden; }
+  .bar {
+    height: 100%; width: 0; border-radius: inherit;
+    background: linear-gradient(90deg, var(--c1), var(--c2));
+    box-shadow: 0 0 16px var(--c2);
+  }
+  .score { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 24px; text-align: right; font-variant-numeric: tabular-nums; }
+
+  .row.p1 { border-color: rgba(255,207,74,.6); box-shadow: 0 0 0 1px rgba(255,207,74,.25), 0 10px 50px -10px rgba(255,207,74,.55); }
+  .row.p1 .place { background: var(--gold); color: #3a2900; }
+  .row.p2 .place { background: var(--silver); color: #2a2f3a; }
+  .row.p3 .place { background: var(--bronze); color: #3a1c05; }
+  .row.p1 .score { color: var(--gold); }
+  .crown {
+    position: absolute; left: 4px; top: -22px; font-size: 26px;
+    transform: translateY(-20px) rotate(-25deg); opacity: 0;
+    transition: transform .6s cubic-bezier(.3,1.8,.5,1), opacity .4s;
+  }
+  .row.p1.ranked .crown { transform: translateY(0) rotate(-18deg); opacity: 1; }
+  .row.flash { animation: flash .7s ease-out; }
+  @keyframes flash { 0% { background: rgba(255,255,255,.25); } 100% { background: var(--card); } }
+
+  button {
+    margin-top: 32px;
+    font: 500 14px "Unbounded", sans-serif;
+    color: var(--text); background: rgba(255,255,255,.08);
+    border: 1px solid var(--line); border-radius: 99px;
+    padding: 12px 24px; cursor: pointer; transition: background .2s;
+  }
+  button:hover { background: rgba(255,255,255,.16); }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  #prize { background: linear-gradient(90deg, #ff5c8a, #7b5cff); border-color: transparent; }
+  #prize:hover { filter: brightness(1.15); }
+  .gift {
+    position: fixed; left: 50%; top: 45%; z-index: 20;
+    font-size: 120px; line-height: 1; pointer-events: none;
+    filter: drop-shadow(0 10px 40px rgba(255,92,138,.6));
+  }
+  .row.prize {
+    border-color: #ff5c8a;
+    box-shadow: 0 0 0 1px rgba(255,92,138,.4), 0 10px 50px -8px rgba(255,92,138,.7);
+    animation: pop .6s cubic-bezier(.3,1.8,.5,1);
+  }
+  .row.prize .name::after { content: " 🎁"; }
+  @keyframes pop { 50% { scale: 1.05; } }
+  canvas { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+
+  @media (max-width: 480px) {
+    :root { --row-h: 68px; }
+    .row { grid-template-columns: 40px 1fr 64px; gap: 10px; }
+    .place { width: 36px; height: 36px; font-size: 15px; }
+    .name { font-size: 15px; }
+    .score { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+  <h1>Рейтинг</h1>
+  <p class="sub" id="sub">рахуємо бали…</p>
+  <div class="board" id="board"></div>
+  <div class="actions">
+    <button id="prize">🎁 приз</button>
+    <button id="replay">↻ ще раз</button>
+  </div>
+  <canvas id="confetti"></canvas>
+
+<script>
+  const players = [
+    { name: "Коля",   score: 400 },
+    { name: "Оксана", score: 460 },
+    { name: "Настя",  score: 560 },
+    { name: "Ілля",   score: 490 },
+    { name: "Ваня",   score: 325 },
+    { name: "Рома",   score: 380 },
+  ];
+  const palette = [
+    ["#7b5cff", "#c06bff"], ["#ff5c8a", "#ff9a6b"], ["#3ad6c5", "#5ca8ff"],
+    ["#ffb84a", "#ff6b6b"], ["#6bff9a", "#3ad6c5"], ["#ff6bd6", "#7b5cff"],
+  ];
+
+  const board = document.getElementById("board");
+  const sub = document.getElementById("sub");
+  const rowH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--row-h")) || 76;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  let runId = 0;
+
+  function build() {
+    board.innerHTML = "";
+    return players.map((p, i) => {
+      const el = document.createElement("div");
+      el.className = "row";
+      el.style.setProperty("--c1", palette[i][0]);
+      el.style.setProperty("--c2", palette[i][1]);
+      el.innerHTML = `
+        <span class="crown">👑</span>
+        <div class="place"></div>
+        <div class="main"><div class="name">${p.name}</div><div class="track"><div class="bar"></div></div></div>
+        <div class="score">0</div>`;
+      board.appendChild(el);
+      return { ...p, el, bar: el.querySelector(".bar"), num: el.querySelector(".score"), place: el.querySelector(".place") };
+    });
+  }
+
+  const moveTo = (r, idx) => r.el.style.transform = `translateY(${idx * rowH()}px)`;
+
+  function countUp(r, max, duration, id) {
+    return new Promise(resolve => {
+      const start = performance.now();
+      (function tick(now) {
+        if (id !== runId) return resolve();
+        const t = Math.min(1, (now - start) / duration), v = ease(t);
+        r.num.textContent = Math.round(r.score * v);
+        r.bar.style.width = (r.score / max * 100 * v) + "%";
+        t < 1 ? requestAnimationFrame(tick) : resolve();
+      })(start);
+    });
+  }
+
+  async function run() {
+    const id = ++runId;
+    stopConfetti();
+    const rows = build();
+    const max = Math.max(...rows.map(r => r.score));
+    sub.textContent = "рахуємо бали…";
+
+    // 1. Рядки з'являються в початковому порядку
+    rows.forEach((r, i) => { r.el.style.transition = "none"; moveTo(r, i); r.el.style.transform += " translateX(-40px)"; });
+    board.offsetHeight;
+    for (const [i, r] of rows.entries()) {
+      r.el.style.transition = "";
+      setTimeout(() => { r.el.classList.add("in"); moveTo(r, i); }, i * 90);
+    }
+    await sleep(700);
+    if (id !== runId) return;
+
+    // 2. Бали ростуть
+    await Promise.all(rows.map((r, i) => sleep(i * 120).then(() => countUp(r, max, 1800, id))));
+    if (id !== runId) return;
+    sub.textContent = "сортуємо…";
+    await sleep(500);
+
+    // 3. Перестановка за місцями
+    const ranked = [...rows].sort((a, b) => b.score - a.score);
+    ranked.forEach((r, i) => moveTo(r, i));
+    await sleep(1100);
+    if (id !== runId) return;
+
+    // 4. Місця відкриваються знизу вгору
+    for (let i = ranked.length - 1; i >= 0; i--) {
+      const r = ranked[i];
+      r.place.textContent = i + 1;
+      if (i < 3) r.el.classList.add("p" + (i + 1));
+      r.el.classList.add("ranked", "flash");
+      sub.textContent = `${i + 1} місце — ${r.name}`;
+      await sleep(i === 0 ? 0 : i < 3 ? 650 : 380);
+      if (id !== runId) return;
+    }
+    sub.textContent = `🏆 перемагає ${ranked[0].name} — ${ranked[0].score} балів`;
+    confetti(ranked[0].el);
+  }
+
+  // Конфетті
+  const cv = document.getElementById("confetti"), ctx = cv.getContext("2d");
+  let parts = [], raf = 0;
+  function resize() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); }
+  addEventListener("resize", resize); resize();
+  function confetti(el) {
+    const b = el.getBoundingClientRect();
+    const colors = ["#ffcf4a", "#ff5c8a", "#7b5cff", "#3ad6c5", "#ffffff", "#ff9a6b"];
+    for (let i = 0; i < 180; i++) {
+      const a = -Math.PI / 2 + (Math.random() - .5) * 2.2, s = 6 + Math.random() * 9;
+      parts.push({ x: b.left + b.width * Math.random(), y: b.top + b.height / 2, vx: Math.cos(a) * s, vy: Math.sin(a) * s,
+        w: 6 + Math.random() * 6, h: 4 + Math.random() * 4, r: Math.random() * 6, vr: (Math.random() - .5) * .3,
+        c: colors[i % colors.length], life: 1 });
+    }
+    if (!raf) loop();
+  }
+  function loop() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter(p => p.life > 0 && p.y < innerHeight + 20);
+    for (const p of parts) {
+      p.vy += .25; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life -= .004;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+    }
+    raf = parts.length ? requestAnimationFrame(loop) : 0;
+  }
+  function stopConfetti() { parts = []; cancelAnimationFrame(raf); raf = 0; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+
+  // Приз
+  async function givePrize() {
+    const row = [...board.querySelectorAll(".row")].find(el => el.querySelector(".name").textContent === "Ілля");
+    if (!row) return;
+    board.querySelectorAll(".row.prize").forEach(el => el.classList.remove("prize"));
+    document.querySelectorAll(".gift").forEach(g => g.remove());
+
+    const gift = document.createElement("div");
+    gift.className = "gift";
+    gift.textContent = "🎁";
+    document.body.appendChild(gift);
+    gift.animate([
+      { transform: "translate(-50%,-50%) scale(0) rotate(-30deg)" },
+      { transform: "translate(-50%,-50%) scale(1.3) rotate(8deg)", offset: .6 },
+      { transform: "translate(-50%,-50%) scale(1) rotate(0)" },
+    ], { duration: 600, easing: "ease-out", fill: "forwards" });
+    sub.textContent = "🥁 приз дістається…";
+    await sleep(650);
+    await gift.animate([
+      { transform: "translate(-50%,-50%) rotate(0)" }, { transform: "translate(-50%,-50%) rotate(-14deg)" },
+      { transform: "translate(-50%,-50%) rotate(14deg)" }, { transform: "translate(-50%,-50%) rotate(0)" },
+    ], { duration: 260, iterations: 4 }).finished;
+
+    const g = gift.getBoundingClientRect(), b = row.getBoundingClientRect();
+    const dx = b.right - 60 - (g.left + g.width / 2), dy = b.top + b.height / 2 - (g.top + g.height / 2);
+    await gift.animate([
+      { transform: "translate(-50%,-50%) scale(1)" },
+      { transform: `translate(calc(-50% + ${dx * .5}px), calc(-50% + ${dy * .5 - 120}px)) scale(.8)`, offset: .5 },
+      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.35)` },
+    ], { duration: 900, easing: "cubic-bezier(.5,0,.5,1)", fill: "forwards" }).finished;
+    gift.remove();
+
+    row.classList.add("prize");
+    sub.textContent = "🎁 приз дістається Іллі!";
+    confetti(row);
+  }
+
+  document.getElementById("replay").onclick = run;
+  document.getElementById("prize").onclick = givePrize;
+  run();
+</script>
+</body>
+</html>

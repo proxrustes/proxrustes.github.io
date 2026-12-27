@@ -1,0 +1,76 @@
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  color: #fff3dc;
+  font: 16px/1.5 "Golos Text", sans-serif;
+  /* Шпалери */
+  background:
+    linear-gradient(#4a1d0ed9, #4a1d0ed9),
+    radial-gradient(circle, #a8522f 0 9px, #0000 10px) 0 0 / 64px 64px,
+    radial-gradient(circle, #0000 17px, #a8522f 18px 21px, #0000 22px) 32px 32px / 64px 64px,
+    #7d3319;
+}
+
+.page { max-width: 1232px; min-height: 100vh; margin: 0 auto; padding: clamp(24px, 4vw, 56px) 16px 64px; }
+
+h1, h2, p { margin: 0; }
+h1 { font: 800 clamp(40px, 7vw, 72px)/1.05 "Unbounded", sans-serif; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #fff3dc; outline-offset: 3px; }
+.quiz { display: inline-block; margin-top: 12px; }
+
+/* Телевізор */
+
+.show { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 36px; align-items: center; margin: 28px 0 40px; min-height: 440px; }
+
+.tv { display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 16px; padding: 20px; border-radius: 22px; background: linear-gradient(#a2683a, #6e4020); box-shadow: inset 0 2px 0 #d49a66, 0 22px 34px #0008; }
+
+.screen { position: relative; overflow: hidden; border: 12px solid #1b1512; border-radius: 30px / 26px; background: #000; }
+.screen img { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: contain; }
+.screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(125deg, #fff3, #0000 35%), repeating-linear-gradient(#0000 0 2px, #0004 2px 4px); pointer-events: none; }
+.screen b { position: absolute; top: 14px; right: 20px; font: 600 34px "Pixelify Sans", monospace; color: #5dff70; }
+
+/* Жовті субтитри */
+.subs { position: absolute; z-index: 1; left: 6%; right: 6%; bottom: 6%; text-align: center; text-wrap: balance; }
+.sub { color: #ffe81a; font-weight: 600; font-size: clamp(15px, 2vw, 24px); line-height: 1.25; text-shadow: 0 0 3px #000, 0 0 3px #000, 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000; }
+
+.knobs { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; border-radius: 12px; background: #2a1c14; }
+.knobs button { width: 56px; height: 56px; border-radius: 50%; border: 3px solid #d8c7a8; background: #4b382a; font-size: 26px; line-height: 1; }
+.knobs button:hover { background: #6b5240; }
+
+.about h2 { margin-bottom: 6px; font: 800 clamp(22px, 2.6vw, 32px)/1.15 "Unbounded", sans-serif; overflow-wrap: anywhere; }
+.about small { font: 400 14px "Golos Text", sans-serif; white-space: nowrap; }
+.meta { font-size: 14px; }
+.blurb { margin-top: 10px; white-space: pre-line; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.links a { padding: 10px 16px; border-radius: 6px; background: #fff3dc; color: #4a1d0e; text-decoration: none; }
+.links a:hover { background: #fff; }
+
+/* Теги */
+
+.filters { margin-bottom: 32px; }
+.filters__label { margin: 20px 0 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips--main .chip { padding: 12px 20px; font: 800 17px/1.4 "Unbounded", sans-serif; }
+.chips--main small { font-family: "Golos Text", sans-serif; font-weight: 400; }
+.chip { display: inline-flex; align-items: baseline; gap: 8px; padding: 9px 16px; border: 1px solid #d8c7a8; border-radius: 99px; background: #4a1d0e; }
+.chip small { font-size: 13px; opacity: 0.75; }
+.chip:hover { background: #6e3015; }
+.chip[aria-pressed="true"] { background: #fff3dc; color: #4a1d0e; }
+
+/* Канали */
+
+.channels { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 24px; }
+.channels h2 { margin-bottom: 6px; font-size: 18px; }
+.ch { display: flex; gap: 10px; width: 100%; padding: 10px 8px; border: 0; border-radius: 6px; background: none; line-height: 1.3; text-align: left; }
+.ch b { flex: none; width: 24px; }
+.ch:hover { background: #6e3015; }
+.ch[aria-pressed="true"] { background: #fff3dc; color: #4a1d0e; }
+
+@media (max-width: 760px) {
+  .show { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 24px; }
+  .tv { grid-template-columns: minmax(0, 1fr) 64px; padding: 12px; gap: 10px; }
+  .knobs button { width: 46px; height: 46px; }
+}

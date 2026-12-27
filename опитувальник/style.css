@@ -280,7 +280,7 @@ a:hover { color: var(--accent-dark); }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; }
 
-.result__blurb { margin: 0; font-size: 17px; line-height: 1.55; }
+.result__blurb { margin: 0; white-space: pre-line; font-size: 17px; line-height: 1.55; }
 
 .tags { display: flex; gap: 6px; flex-wrap: wrap; }
 .tag { font-size: 13px; background: var(--tag); border-radius: 6px; padding: 3px 10px; }

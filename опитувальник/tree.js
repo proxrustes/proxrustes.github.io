@@ -60,7 +60,6 @@ const TREE = {
     text: "Що хочеш відчути?",
     options: [
       { label: "щоб мурашки по спині", work: "SN" },
-      { label: "детектив і ключі від моргу", work: "SN2" },
       { label: "щось різдвяне", work: "SR" },
       { label: "поіржати", work: "YU" },
       { label: "почервоніти", work: "MN", adult: true },
