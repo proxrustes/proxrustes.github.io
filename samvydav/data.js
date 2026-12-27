@@ -1,4 +1,4 @@
-// Дані каталогу. Самі тексти й серії — у WORKS і SERIES (../опитувальник/quiz.js).
+// Дані каталогу. Самі тексти й серії — у WORKS і SERIES (quiz.js).
 
 // Додаткові посилання (перше завжди link із WORKS).
 const EXTRA_LINKS = {
@@ -6,16 +6,17 @@ const EXTRA_LINKS = {
   I: ["https://archiveofourown.org/works/31864153"],
 };
 
-// Підписи кнопок за доменом. Невідомий домен показуємо як є.
+// Підписи й логотипи кнопок за доменом (logo — файл у logos/, можна без нього).
+// Невідомий домен показуємо як є.
 const SITES = {
-  "novelklo.com": "Novelklo",
-  "liberafiction.com": "Libera Fiction",
-  "archiveofourown.org": "AO3",
+  "novelklo.com": { name: "Novelklo", logo: "novelklo.png" },
+  "liberafiction.com": { name: "Libera Fiction", logo: "liberafiction.png" },
+  "archiveofourown.org": { name: "AO3" },
 };
 
-const siteName = (url) => {
+const site = (url) => {
   const host = new URL(url).hostname.replace(/^www\./, "");
-  return SITES[host] || host;
+  return SITES[host] || { name: host };
 };
 
 function catalogItem(key) {
@@ -23,7 +24,7 @@ function catalogItem(key) {
   return {
     ...w,
     key,
-    img: `../опитувальник/${coverSrc(key)}`,
+    img: coverSrc(key),
     // Чернетки показуємо в серії як «скоро», без опису й посилань.
     soon: !!w.draft,
     links: w.draft ? [] : [w.link, ...(EXTRA_LINKS[key] || [])].filter(Boolean),

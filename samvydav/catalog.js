@@ -9,19 +9,32 @@ const moods = new Set();
 const inCategory = (w) => !category || w.tropes.includes(category);
 const matches = (w) => inCategory(w) && (moods.size === 0 || w.tropes.some((t) => moods.has(t)));
 
-let now = ALL[0];
+// Обраний текст — в адресі: ?text=<ключ із WORKS>. Нема або невідомий — перший.
+const fromUrl = () => {
+  const key = (new URLSearchParams(location.search).get("text") || "").toUpperCase();
+  return ALL.find((w) => w.key === key);
+};
+
+function saveToUrl() {
+  const url = new URL(location.href);
+  url.searchParams.set("text", now.key);
+  // replace, а не push: щоб «назад» не гортало всі канали.
+  history.replaceState(null, "", url);
+}
+
+let now = fromUrl() || ALL[0];
 
 /* Субтитри */
 
-const SUB_LENGTH = 34; // найбільше символів в одному титрі
+const SUB_LENGTH = 46; // найбільше символів в одному титрі
 let subTimer = null;
 
-// Текст → титри: кожен рядок і кожне речення з нового титру, довге ділимо на приблизно рівні шматки.
-function subtitles(text) {
-  return text.split(/\s*\n\s*|(?<=[.!?…])\s+/).filter(Boolean).flatMap((sentence) => {
-    const size = sentence.length / Math.ceil(sentence.length / SUB_LENGTH);
+// subs → титри: новий рядок (\n) — новий титр, довгий ділимо на приблизно рівні шматки. Порожньо — титрів нема.
+function subtitles(w) {
+  return (w.subs || "").split("\n").map((part) => part.trim()).filter(Boolean).flatMap((part) => {
+    const size = part.length / Math.ceil(part.length / SUB_LENGTH);
     const lines = [""];
-    sentence.split(" ").forEach((word) => {
+    part.split(" ").forEach((word) => {
       const line = lines[lines.length - 1];
       // Тире не починає титр.
       if (line && word !== "—" && line.length + word.length / 2 > size) lines.push(word);
@@ -32,10 +45,10 @@ function subtitles(text) {
 }
 
 // Титри йдуть по колу; довші висять довше. Хто вимкнув анімації, бачить лише перший.
-function playSubtitles(node, text) {
+function playSubtitles(node, w) {
   clearTimeout(subTimer);
-  if (!text) return;
-  const lines = subtitles(text);
+  const lines = w.soon ? [] : subtitles(w);
+  if (!lines.length) return;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const play = (i) => {
     node.textContent = lines[i];
@@ -48,9 +61,14 @@ function playSubtitles(node, text) {
 
 /* Екран */
 
+function siteLink(url) {
+  const { name, logo } = site(url);
+  return el("a", { href: url }, logo && el("img", { src: `logos/${logo}`, alt: "" }), name);
+}
+
 function renderShow() {
   const w = now;
-  // Повний опис є поруч, тому від читалок екрана титри ховаємо.
+  // Титри змінюються самі, тому від читалок екрана їх ховаємо.
   const sub = el("span", { class: "sub", "aria-hidden": "true" });
   $("show").replaceChildren(
     el("div", { class: "tv" },
@@ -67,16 +85,17 @@ function renderShow() {
       !w.soon && w.blurb && el("p", { class: "blurb" }, w.blurb),
       !w.soon && el("div", { class: "links" },
         ...(w.links.length
-          ? w.links.map((url) => el("a", { href: url }, siteName(url)))
+          ? w.links.map(siteLink)
           : [el("span", {}, "посилання ще немає")]),
       ),
     ),
   );
-  playSubtitles(sub, w.soon ? "" : w.subs || w.blurb);
+  playSubtitles(sub, w);
 }
 
 function choose(w) {
   now = w;
+  saveToUrl();
   renderShow();
   renderChannels();
 }
@@ -85,7 +104,15 @@ function choose(w) {
 function step(dir) {
   const list = ALL.filter(matches);
   choose(list[(list.indexOf(now) + dir + list.length) % list.length]);
-  $(dir < 0 ? "prev" : "next-ch").focus();
+  $(dir < 0 ? "prev" : "next-ch").focus({ preventScroll: true });
+  revealChannel();
+}
+
+// У дві колонки список гортається окремо — показуємо в ньому обраний кадр.
+function revealChannel() {
+  if (matchMedia("(min-width: 1100px)").matches) {
+    document.querySelector('.ch[aria-pressed="true"]').scrollIntoView({ block: "nearest" });
+  }
 }
 
 /* Канали */
@@ -103,10 +130,15 @@ function renderChannels() {
     .filter((g) => g.items.length)
     .map((g) => el("section", {},
       el("h2", {}, g.title),
-      ...g.items.map((w) => el("button", { class: "ch", "aria-pressed": String(w === now), onClick: () => pickChannel(w) },
-        el("b", {}, number(w)), el("span", {}, w.title),
-      )),
+      el("div", { class: "channels__row" },
+        ...g.items.map((w) => el("button", { class: "ch", "aria-pressed": String(w === now), onClick: () => pickChannel(w) },
+          el("img", { src: w.img, alt: "" }), el("b", {}, number(w)), el("span", {}, w.title),
+        )),
+      ),
     )));
+  // Ряд перемальовано з початку — докручуємо до обраного кадру.
+  const on = document.querySelector('.ch[aria-pressed="true"]');
+  if (on) on.parentElement.scrollLeft = on.offsetLeft - on.parentElement.offsetLeft - 40;
 }
 
 /* Теги */
@@ -152,4 +184,6 @@ function applyFilter(focusId) {
 }
 
 renderChips();
-choose(now);
+renderShow();
+renderChannels();
+if (fromUrl()) revealChannel();

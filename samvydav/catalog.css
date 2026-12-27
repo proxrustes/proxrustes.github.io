@@ -33,8 +33,8 @@ a { color: inherit; }
 .screen b { position: absolute; top: 14px; right: 20px; font: 600 34px "Pixelify Sans", monospace; color: #5dff70; }
 
 /* Жовті субтитри */
-.subs { position: absolute; z-index: 1; left: 6%; right: 6%; bottom: 6%; text-align: center; text-wrap: balance; }
-.sub { color: #ffe81a; font-weight: 600; font-size: clamp(15px, 2vw, 24px); line-height: 1.25; text-shadow: 0 0 3px #000, 0 0 3px #000, 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000; }
+.subs { position: absolute; z-index: 1; left: 4%; right: 4%; bottom: 6%; line-height: 1.25; font-size: clamp(12px, 1.5vw, 18px); text-align: center; text-wrap: balance; }
+.sub { color: #ffe81a; font-weight: 600; font-style: italic; text-shadow: 0 0 3px #000, 0 0 3px #000, 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000; }
 
 .knobs { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; border-radius: 12px; background: #2a1c14; }
 .knobs button { width: 56px; height: 56px; border-radius: 50%; border: 3px solid #d8c7a8; background: #4b382a; font-size: 26px; line-height: 1; }
@@ -45,7 +45,9 @@ a { color: inherit; }
 .meta { font-size: 14px; }
 .blurb { margin-top: 10px; white-space: pre-line; }
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.links a { padding: 10px 16px; border-radius: 6px; background: #fff3dc; color: #4a1d0e; text-decoration: none; }
+.links a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 16px 8px 8px; border-radius: 6px; background: #fff3dc; color: #4a1d0e; text-decoration: none; }
+.links a:not(:has(img)) { padding-left: 16px; }
+.links img { width: 28px; height: 28px; border-radius: 5px; }
 .links a:hover { background: #fff; }
 
 /* Теги */
@@ -62,15 +64,44 @@ a { color: inherit; }
 
 /* Канали */
 
-.channels { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 24px; }
-.channels h2 { margin-bottom: 6px; font-size: 18px; }
-.ch { display: flex; gap: 10px; width: 100%; padding: 10px 8px; border: 0; border-radius: 6px; background: none; line-height: 1.3; text-align: left; }
-.ch b { flex: none; width: 24px; }
-.ch:hover { background: #6e3015; }
-.ch[aria-pressed="true"] { background: #fff3dc; color: #4a1d0e; }
+.channels section { padding: 18px 0; border-top: 1px solid #d8c7a840; }
+.channels h2 { margin-bottom: 4px; font-size: 22px; line-height: 1.3; }
+/* Кадри в один ряд; не влазять — гортаються вбік */
+.channels__row { display: grid; grid-auto-flow: column; grid-auto-columns: 172px; justify-content: start; gap: 14px; margin: 0 -4px; padding: 8px 4px; overflow-x: auto; scroll-snap-type: x proximity; }
+.ch { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 0; border: 0; background: none; line-height: 1.3; text-align: left; scroll-snap-align: start; }
+.ch img { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border: 5px solid #1b1512; border-radius: 16px; background: #000; }
+.ch b { position: absolute; top: 10px; right: 10px; padding: 2px 6px; border-radius: 6px; background: #000b; font: 600 20px/1 "Pixelify Sans", monospace; color: #5dff70; }
+.ch:hover img { border-color: #d8c7a8; }
+.ch[aria-pressed="true"] { color: #ffe81a; }
+.ch[aria-pressed="true"] img { border-color: #ffe81a; }
+
+/* Великі екрани — дві колонки: ліва стоїть на місці, права (фільтри й список) гортається */
+@media (min-width: 1100px) {
+  .page { max-width: 1432px; padding-block: 0; }
+  .layout { display: grid; grid-template-columns: 508px minmax(0, 1fr); gap: 24px; align-items: start; }
+  /* Поля з боків — щоб не обрізалась тінь телевізора. Низьке вікно — ліва колонка гортається сама. */
+  .left { position: sticky; top: 0; height: 100vh; margin-left: -24px; padding: 32px 24px; overflow-y: auto; scrollbar-width: none; }
+  .side { padding: 40px 0 64px; }
+  h1 { font-size: 52px; }
+  .show { grid-template-columns: minmax(0, 1fr); gap: 24px; min-height: 0; margin: 24px 0 0; }
+  .tv { grid-template-columns: minmax(0, 1fr) 64px; gap: 12px; padding: 14px; }
+  .knobs button { width: 46px; height: 46px; }
+  .subs { font-size: 14px; }
+  .about h2 { font-size: 26px; }
+  .channels__row { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); overflow: visible; }
+  .ch { scroll-margin-block: 60px; }
+}
 
 @media (max-width: 760px) {
+  .channels__row { grid-auto-columns: 140px; }
   .show { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 24px; }
   .tv { grid-template-columns: minmax(0, 1fr) 64px; padding: 12px; gap: 10px; }
   .knobs button { width: 46px; height: 46px; }
+}
+
+/* Найвужчі телефони: екран ширший, щоб титри влазили у два рядки */
+@media (max-width: 350px) {
+  .tv { grid-template-columns: minmax(0, 1fr) 48px; padding: 8px; gap: 6px; }
+  .knobs button { width: 40px; height: 40px; }
+  .subs { left: 2%; right: 2%; font-size: 11px; }
 }
