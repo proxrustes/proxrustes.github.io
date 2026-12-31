@@ -1,4 +1,4 @@
-// Дані каталогу. Самі тексти й серії — у WORKS і SERIES (quiz.js).
+// Дані каталогу. Самі тексти й серії — у WORKS і SERIES (works.js).
 
 // Додаткові посилання (перше завжди link із WORKS).
 const EXTRA_LINKS = {
@@ -19,15 +19,11 @@ const site = (url) => {
   return SITES[host] || { name: host };
 };
 
-// Категорія «вибране» — ключі з WORKS.
-const HIGHLIGHTS = ["SN", "LR", "M", "YU"];
-
 function catalogItem(key) {
   const w = WORKS[key];
   return {
     ...w,
     key,
-    tropes: HIGHLIGHTS.includes(key) ? ["highlights", ...w.tropes] : w.tropes,
     img: coverSrc(key),
     // Чернетки показуємо в серії як «скоро», без опису й посилань.
     soon: !!w.draft,
@@ -40,12 +36,9 @@ const SHOW_DRAFTS = false;
 const SHOW_FANFICS = false;
 
 // Канали: кожен — список текстів. Серія — один канал: у списку видно один її текст, решта — під екраном.
-const single = (test) => Object.keys(WORKS).filter((k) => !WORKS[k].series && !WORKS[k].draft && test(WORKS[k]));
+const single = (test) => READY.filter((k) => !WORKS[k].series && test(WORKS[k]));
 const CHANNELS = [
   ...["selo", "letters", "car"].map((id) => [...SERIES[id].parts, ...(SHOW_DRAFTS ? SERIES[id].soon || [] : [])]),
   ...single((w) => !w.fandom).map((key) => [key]),
   ...(SHOW_FANFICS ? single((w) => w.fandom).map((key) => [key]) : []),
-]
-  // Вибраний текст серії стоїть першим — він і представляє її в списку.
-  .map((keys) => [...keys].sort((a, b) => HIGHLIGHTS.includes(b) - HIGHLIGHTS.includes(a)))
-  .map((keys) => keys.map(catalogItem));
+].map((keys) => keys.map(catalogItem));

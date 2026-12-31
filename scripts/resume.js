@@ -209,229 +209,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Render Showcase (Talks, Projects)
     const showcaseContainer = document.getElementById('showcase-container');
     const talksContainer = document.getElementById('talks-container');
-    const categoryNav = document.getElementById('category-nav');
-    const photographyContent = document.getElementById('photography-content');
-
-    // Photography Data
-    const Photos = {
-      ideas: {
-        "Doomer 90s": {
-          photos: [
-            { src: "https://i.pinimg.com/736x/44/5b/46/445b46f2e92edd3ed0817caed758c767.jpg", alt: "Doomer Photo 3" },
-            { src: "https://i.pinimg.com/736x/86/54/0a/86540ae9587b86d48b87b6011e69e35a.jpg", alt: "Doomer Photo 3" },
-            { src: "https://i.pinimg.com/736x/99/d8/d0/99d8d08cb06d3a28fb95534fba123be1.jpg", alt: "Doomer Photo 3" },
-          ],
-          description: "A fascinating play exploring themes of mythology and identity.",
-          pinterestLink: "https://www.pinterest.com/book_of_sirens",
-        },
-        "'Kurs Valüt' concert": {
-          photos: [
-            { src: "../images/portrait/2.jpg", alt: "Doomer Photo 3" },
-            { src: "../images/events/kv-2.jpg", alt: "Doomer Photo 3" },
-            { src: "../images/events/kv-1.jpg", alt: "Doomer Photo 3" },
-          ],
-          description: "An energetic concert by the post-punk band Kurs Valüt.",
-          pinterestLink: "https://www.pinterest.com/kurs_valut",
-        },
-        "'ProEnglish Theatre' discussion": {
-          photos: [
-            { src: "../images/events/ped-1.jpg", alt: "Doomer Photo 3" },
-            { src: "../images/events/ped-2.jpg", alt: "Doomer Photo 3" },
-            { src: "../images/events/ped-3.jpg", alt: "Doomer Photo 3" },
-          ],
-          description: "Engaging discussions by ProEnglish Theatre about modern storytelling.",
-          pinterestLink: "https://www.pinterest.com/proenglish_theatre",
-        },
-      },
-      family: {
-        "": [
-          { src: "../images/COMING SOON.png", alt: "Coming Soon 1" },
-          { src: "../images/COMING SOON.png", alt: "Coming Soon 2" },
-          { src: "../images/COMING SOON.png", alt: "Coming Soon 3" },
-        ]
-      },
-      events: {
-        "'Book of Sirens' play": [
-          { src: "../images/events/1.jpg", alt: "BS 1" },
-          { src: "../images/events/bs-3.jpg", alt: "BS 2" },
-          { src: "../images/events/2.jpg", alt: "BS 3" },
-        ],
-        "'Kurs Valüt' concert": [
-          { src: "../images/portrait/2.jpg", alt: "KV 1" },
-          { src: "../images/events/kv-2.jpg", alt: "KV 2" },
-          { src: "../images/events/kv-1.jpg", alt: "KV 3" },
-        ],
-        "'ProEnglish Theatre' discussion": [
-          { src: "../images/events/ped-1.jpg", alt: "PED 1" },
-          { src: "../images/events/ped-2.jpg", alt: "PED 2" },
-          { src: "../images/events/ped-3.jpg", alt: "PED 3" },
-          { src: "../images/events/ped-4.jpg", alt: "PED 4" },
-          { src: "../images/events/ped-5.jpg", alt: "PED 5" },
-        ],
-        "CI-CD conference": [
-          { src: "../images/events/CICDconference/5.jpg", alt: "CI-CD 1" },
-          { src: "../images/events/CICDconference/2.jpg", alt: "CI-CD 2" },
-          { src: "../images/events/CICDconference/4.jpg", alt: "CI-CD 3" },
-          { src: "../images/events/CICDconference/1.jpg", alt: "CI-CD 4" },
-          { src: "../images/events/CICDconference/7.jpg", alt: "CI-CD 5" },
-          { src: "../images/events/CICDconference/3.jpg", alt: "CI-CD 6" },
-          { src: "../images/events/CICDconference/6.jpg", alt: "CI-CD 7" },
-          { src: "../images/events/CICDconference/8.jpg", alt: "CI-CD 8" },
-        ],
-      },
-      conceptual: {
-        "pool table": [
-          { "src": "../images/conceptual/billiard/hands-2.jpg", "alt": "Billiard 1" },
-          { "src": "../images/conceptual/billiard/rk-portrait.jpg", "alt": "Billiard 2" },
-          { "src": "../images/conceptual/billiard/hands-1.jpg", "alt": "Billiard 3" },
-          { "src": "../images/conceptual/billiard/v-portrait-1.jpg", "alt": "Billiard 4" },
-          { "src": "../images/conceptual/billiard/v-pool.jpg", "alt": "Billiard 5" },
-          { "src": "../images/conceptual/billiard/v-portrait.jpg", "alt": "Billiard 6" },
-        ],
-        "u-bahn chronicles": [
-          { src: "../images/conceptual/liza akimova/P1150014.jpg", alt: "U-bahn 1" },
-          { src: "../images/conceptual/liza akimova/P1140625.jpg", alt: "U-bahn 2" },
-          { src: "../images/conceptual/liza akimova/P1150005.jpg", alt: "U-bahn 3" },
-          { src: "../images/conceptual/liza akimova/P1140599.jpg", alt: "U-bahn 4" },
-          { src: "../images/conceptual/liza akimova/P1140642.jpg", alt: "U-bahn 5" },
-          { src: "../images/conceptual/liza akimova/P1140533.jpg", alt: "U-bahn 6" },
-        ],
-        "green flat white": [
-          { src: "../images/conceptual/playground/7.jpg", alt: "GFW 1" },
-          { src: "../images/conceptual/playground/5.jpg", alt: "GFW 2" },
-          { src: "../images/conceptual/playground/6.jpg", alt: "GFW 3" },
-        ],
-        "playground": [
-          { src: "../images/conceptual/masha/P1120970.jpg", alt: "Playground 1" },
-          { src: "../images/conceptual/masha/P1130155.jpg", alt: "Playground 2" },
-          { src: "../images/conceptual/masha/P1120943.jpg", alt: "Playground 3" },
-          { src: "../images/conceptual/masha/P1120981.jpg", alt: "Playground 4" },
-          { src: "../images/conceptual/masha/P1130429.jpg", alt: "Playground 5" },
-        ],
-        "Natur Park Südgelände": [
-          { src: "../images/conceptual/1/nps-2.jpg", alt: "NPS 1" },
-          { src: "../images/conceptual/1/nps-1.jpg", alt: "NPS 2" },
-          { src: "../images/conceptual/1/nps-3.jpg", alt: "NPS 3" },
-          { src: "../images/conceptual/1/nps-7.jpg", alt: "NPS 4" },
-          { src: "../images/conceptual/1/nps-4.jpg", alt: "NPS 5" },
-          { src: "../images/conceptual/1/P1090462.jpg", alt: "NPS 6" },
-        ],
-        "doomer": [
-          { src: "../images/conceptual/R/photo_2024-07-20_11-48-32.jpg", alt: "Doomer 1" },
-          { src: "../images/conceptual/R/photo_2024-07-20_11-48-35.jpg", alt: "Doomer 2" },
-          { src: "../images/conceptual/R/photo_2024-07-20_11-48-30.jpg", alt: "Doomer 3" },
-          { src: "../images/conceptual/R/photo_2024-07-20_11-48-37.jpg", alt: "Doomer 4" },
-          { src: "../images/conceptual/R/photo_2024-07-20_11-48-40.jpg", alt: "Doomer 5" },
-          { src: "../images/conceptual/R/photo_2024-07-20_11-48-38.jpg", alt: "Doomer 6" },
-        ],
-        "marshes": [
-          { src: "../images/conceptual/marshes/marshes-1.jpg", alt: "Marshes 1" },
-          { src: "../images/conceptual/marshes/marshes-2.jpg", alt: "Marshes 2" },
-        ]
-      },
-      locations: {
-        "Oberbaumbrücke": [
-          { src: "../images/city/bridge-1.jpg", alt: "City 1" },
-          { src: "../images/city/arc-1.jpg", alt: "City 2" },
-          { src: "../images/city/girls.jpg", alt: "City 3" },
-          { src: "../images/city/arc-2.jpg", alt: "City 4" },
-          { src: "../images/city/bikeguy.jpg", alt: "City 5" },
-          { src: "../images/city/granma.jpg", alt: "City 6" },
-        ],
-        "Landschaftspark Wartenberger Feldmark": [
-          { src: "../images/nature/field/P1110397.JPG", alt: "Nature 1" },
-          { src: "../images/nature/field/P1110861.JPG", alt: "Nature 2" },
-          { src: "../images/nature/field/P1110394.JPG", alt: "Nature 3" },
-          { src: "../images/nature/field/P1100943.JPG", alt: "Nature 4" },
-          { src: "../images/nature/field/P1110396.JPG", alt: "Nature 5" },
-          { src: "../images/nature/field/P1120007.JPG", alt: "Nature 6" },
-        ]
-      },
-      lovestory: {
-        "03.05.2024": [
-          { src: "../images/lovestory/1/sd-1.jpg", alt: "Love Story Engagement 1" },
-          { src: "../images/lovestory/1/P1090209.jpg", alt: "Love Story Wedding 1" },
-          { src: "../images/lovestory/1/P1090673.jpg", alt: "Love Story Wedding 2" },
-          { src: "../images/lovestory/1/P1090757.jpg", alt: "Love Story Wedding 3" },
-          { src: "../images/lovestory/1/P1090792.jpg", alt: "Love Story Wedding 4" },
-          { src: "../images/lovestory/1/P1090465.jpg", alt: "Love Story Wedding 5" },
-        ],
-        "15.07.2024": [
-          { src: "../images/lovestory/KO/P1110589.jpg", alt: "Love Story Wedding 14" },
-          { src: "../images/lovestory/KO/P1110814.jpg", alt: "Love Story Wedding 18" },
-          { src: "../images/lovestory/KO/P1110195.jpg", alt: "Love Story Wedding 9" },
-          { src: "../images/lovestory/KO/P1110650.jpg", alt: "Love Story Wedding 15" },
-          { src: "../images/lovestory/KO/P1110651.jpg", alt: "Love Story Wedding 16" },
-          { src: "../images/lovestory/KO/P1110653.jpg", alt: "Love Story Wedding 17" },
-          { src: "../images/lovestory/KO/P1110026.jpg", alt: "Love Story Wedding 7" },
-          { src: "../images/lovestory/KO/P1100683.jpg", alt: "Love Story Wedding 1" },
-          { src: "../images/lovestory/KO/P1110137.jpg", alt: "Love Story Wedding 8" },
-          { src: "../images/lovestory/KO/P1100708.jpg", alt: "Love Story Wedding 2" },
-          { src: "../images/lovestory/KO/P1100882.jpg", alt: "Love Story Wedding 6" },
-          { src: "../images/lovestory/KO/P1110393.jpg", alt: "Love Story Wedding 12" },
-        ]
-      }
-    };
-
-    if (categoryNav && photographyContent) {
-        // Generate Navigation
-        Object.keys(Photos).forEach(category => {
-            if (category === 'about') return;
-            const a = document.createElement('a');
-            a.href = `#${category}`;
-            a.textContent = category.charAt(0).toUpperCase() + category.slice(1);
-            categoryNav.appendChild(a);
-        });
-
-        // Generate Content
-        Object.keys(Photos).forEach(category => {
-            if (category === 'about') return;
-            const section = document.createElement('section');
-            section.id = category;
-            section.className = 'category-section';
-
-            const h2 = document.createElement('h2');
-            h2.className = 'category-title';
-            h2.textContent = category.charAt(0).toUpperCase() + category.slice(1);
-            section.appendChild(h2);
-
-            const subcategories = Photos[category] || {};
-            for (const [subcat, photosOrObj] of Object.entries(subcategories)) {
-                // Handle both plain arrays and objects with a 'photos' key
-                const photosArray = Array.isArray(photosOrObj) ? photosOrObj : photosOrObj.photos;
-                if (!photosArray || photosArray.length === 0) continue;
-
-                const shootDiv = document.createElement('div');
-                shootDiv.style.marginBottom = '40px';
-
-                const shootTitle = document.createElement('h3');
-                shootTitle.textContent = subcat.replace(/_/g, ' ').toUpperCase();
-                shootTitle.style.marginBottom = '15px';
-                shootDiv.appendChild(shootTitle);
-
-                const grid = document.createElement('div');
-                grid.className = 'photoshoot-grid';
-
-                photosArray.forEach(photo => {
-                    const card = document.createElement('div');
-                    card.className = 'photo-card';
-                    
-                    const img = document.createElement('img');
-                    img.src = photo.src;
-                    img.alt = photo.alt;
-                    img.loading = 'lazy';
-                    
-                    card.appendChild(img);
-                    grid.appendChild(card);
-                });
-
-                shootDiv.appendChild(grid);
-                section.appendChild(shootDiv);
-            }
-
-            photographyContent.appendChild(section);
-        });
-    }
 
     if (showcaseContainer && talksContainer) {
         const createFullWidthCard = (title, subtitle, desc, extra, imageUrl, dateStr) => {
@@ -453,9 +230,8 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
         };
 
-        // Render Talks first, newest first
-        const sortedTalks = [...portfolioData.talks].sort((a, b) => b.date.localeCompare(a.date));
-        sortedTalks.forEach(t => {
+        // Render Talks first
+        portfolioData.talks.forEach(t => {
             const mailto = `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(`Talk booking: ${t.title}`)}`;
             talksContainer.innerHTML += `
                 <div class="full-width-card">
@@ -470,22 +246,11 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
         });
 
-        // Past Projects
-        let combinedPast = [];
-        
-        portfolioData.projects.forEach(p => {
-            combinedPast.push({
-                date: p.date,
-                html: createFullWidthCard(p.title, p.workplace, p.description, '', p.image, p.date)
+        // Past projects, newest first
+        [...portfolioData.projects]
+            .sort((a, b) => b.date.localeCompare(a.date))
+            .forEach(p => {
+                showcaseContainer.innerHTML += createFullWidthCard(p.title, p.workplace, p.description, '', p.image, p.date);
             });
-        });
-        
-        // Sort past projects by date descending (newest first)
-        combinedPast.sort((a, b) => b.date.localeCompare(a.date));
-
-        // Render sorted past projects
-        combinedPast.forEach(item => {
-            showcaseContainer.innerHTML += item.html;
-        });
     }
 });

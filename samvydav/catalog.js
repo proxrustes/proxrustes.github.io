@@ -82,7 +82,7 @@ function renderShow() {
       ),
     ),
     el("div", { class: "about", "aria-live": "polite" },
-      el("h2", {}, w.title, w.adult && el("small", {}, " 18+")),
+      el("h2", {}, w.title, w.adult && " ", w.adult && el("span", { class: "adult" }, "18+")),
       el("p", { class: "meta" }, w.soon ? "скоро" : w.meta),
       !w.soon && w.genre && el("p", { class: "meta" }, w.genre),
       !w.soon && w.blurb && el("p", { class: "blurb" }, w.blurb),
@@ -147,7 +147,9 @@ function pickChannel(w) {
 function renderChannels() {
   $("channels").replaceChildren(...pickFrom(matches).map((w) =>
     el("button", { class: "ch", "aria-pressed": String(number(w) === number(now)), onClick: () => pickChannel(w) },
-      el("img", { src: w.img, alt: "" }), el("b", {}, number(w)), el("span", {}, w.title),
+      el("img", { src: w.img, alt: "" }), el("b", {}, number(w)),
+      w.adult && el("span", { class: "adult" }, "18+"),
+      el("span", {}, w.title),
     )));
 }
 
@@ -166,7 +168,6 @@ function chip(id, label, amount, on, onClick) {
 function renderChips() {
   $("categories").replaceChildren(
     chip("all", "усі", CHANNELS.length, !category, () => setCategory(null)),
-    chip("highlights", "вибране", count("highlights"), category === "highlights", () => setCategory("highlights")),
     ...tagKeys(true).map((key) => chip(key, TROPES[key].tag, count(key), category === key, () => setCategory(key))),
   );
   $("moods").replaceChildren(
