@@ -1,4 +1,4 @@
-// Дані каталогу. Самі тексти й серії — у WORKS і SERIES (quiz.js).
+// Дані каталогу. Самі тексти й серії — у WORKS і SERIES (works.js).
 
 // Додаткові посилання (перше завжди link із WORKS).
 const EXTRA_LINKS = {
@@ -35,14 +35,10 @@ function catalogItem(key) {
 const SHOW_DRAFTS = false;
 const SHOW_FANFICS = false;
 
-// Групи: кожна серія окремо, далі оригінальні тексти без серії, далі фанфіки.
-const single = (test) => Object.keys(WORKS).filter((k) => !WORKS[k].series && !WORKS[k].draft && test(WORKS[k]));
-const GROUPS = [
-  ...["selo", "letters", "car"].map((id) => ({
-    title: SERIES[id].title,
-    series: true,
-    items: [...SERIES[id].parts, ...(SHOW_DRAFTS ? SERIES[id].soon || [] : [])].map(catalogItem),
-  })),
-  { title: "Окремі тексти", items: single((w) => !w.fandom).map(catalogItem) },
-  ...(SHOW_FANFICS ? [{ title: "Фанфіки", items: single((w) => w.fandom).map(catalogItem) }] : []),
-];
+// Канали: кожен — список текстів. Серія — один канал: у списку видно один її текст, решта — під екраном.
+const single = (test) => READY.filter((k) => !WORKS[k].series && test(WORKS[k]));
+const CHANNELS = [
+  ...["selo", "letters", "car"].map((id) => [...SERIES[id].parts, ...(SHOW_DRAFTS ? SERIES[id].soon || [] : [])]),
+  ...single((w) => !w.fandom).map((key) => [key]),
+  ...(SHOW_FANFICS ? single((w) => w.fandom).map((key) => [key]) : []),
+].map((keys) => keys.map(catalogItem));

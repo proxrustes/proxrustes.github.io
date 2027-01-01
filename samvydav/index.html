@@ -6,29 +6,42 @@
   <title>Тексти</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=Pixelify+Sans:wght@600&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=Pixelify+Sans:wght@600&family=Unbounded:wght@800&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="catalog.css">
 </head>
 <body>
   <main class="page">
     <div class="layout">
-      <div class="left">
-        <h1>Тексти</h1>
-        <a class="quiz" href="quiz.html">Не знаєш, що обрати? Пройди опитувальник</a>
-        <div class="show" id="show"></div>
-      </div>
+      <div class="show" id="show"></div>
       <div class="side">
+        <section class="essays">
+          <article class="paper">
+            <div class="paper__top"><span>есей</span></div>
+            <h3>Камера в прозі: як знання зйомки й монтажу допомагає писати сцени</h3>
+            <div class="paper__cols">
+              <p>Читач бачить кожну сцену як кадр: певного розміру, з певної точки, певної тривалості.</p>
+              <p>У тексті: план; рух камери; монтаж; ракурс, світло, поза кадром; камера зовні і камера в голові.</p>
+            </div>
+            <div class="links">
+              <a href="https://liberafiction.com/blogs/proxrustes/srxcybqt"><img src="logos/liberafiction.png" alt="">Libera Fiction</a>
+              <a href="https://novelklo.com/blog/iak-mykolai-vodu-khrestyv-i-inshi-chelendzhi"><img src="logos/novelklo.png" alt="">Novelklo</a>
+            </div>
+          </article>
+        </section>
+        <header class="top">
+          <h1>Тексти</h1>
+          <a class="quiz" href="quiz.html">Не знаєш, що обрати? Пройди опитувальник</a>
+        </header>
         <div class="filters">
           <div class="chips chips--main" id="categories" role="group" aria-label="Категорія"></div>
-          <p class="filters__label" id="moods-label">За настроєм</p>
-          <div class="chips" id="moods" role="group" aria-labelledby="moods-label"></div>
         </div>
         <div class="channels" id="channels"></div>
       </div>
     </div>
   </main>
 
-  <script src="quiz.js"></script>
+  <script src="works.js"></script>
+  <script src="ui.js"></script>
   <script src="data.js"></script>
   <script src="catalog.js"></script>
 </body>

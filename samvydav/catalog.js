@@ -1,13 +1,13 @@
-// Каталог-телевізор: GROUPS із data.js — канали, обраний текст — на екрані.
-const ALL = GROUPS.flatMap((g) => g.items);
-const number = (w) => ALL.indexOf(w) + 1;
+// Каталог-телевізор: CHANNELS із data.js — канали, обраний текст — на екрані.
+const ALL = CHANNELS.flat();
+const channelOf = (w) => CHANNELS.find((c) => c.includes(w));
+const number = (w) => CHANNELS.indexOf(channelOf(w)) + 1;
+// Від кожного каналу — перший текст, що пройшов перевірку.
+const pickFrom = (test) => CHANNELS.map((c) => c.find(test)).filter(Boolean);
 
-// Фільтр: одна основна категорія (null — усі) і теги за настроєм, яких може бути кілька.
-// Текст лишається, якщо він з категорії й має хоч один обраний тег.
+// Фільтр: одна основна категорія, null — усі.
 let category = null;
-const moods = new Set();
-const inCategory = (w) => !category || w.tropes.includes(category);
-const matches = (w) => inCategory(w) && (moods.size === 0 || w.tropes.some((t) => moods.has(t)));
+const matches = (w) => !category || w.tropes.includes(category);
 
 // Обраний текст — в адресі: ?text=<ключ із WORKS>. Нема або невідомий — перший.
 const fromUrl = () => {
@@ -79,18 +79,43 @@ function renderShow() {
       ),
     ),
     el("div", { class: "about", "aria-live": "polite" },
-      el("h2", {}, w.title, w.adult && el("small", {}, " 18+")),
+      el("h2", {}, w.title, w.adult && " ", w.adult && el("span", { class: "adult" }, "18+")),
       el("p", { class: "meta" }, w.soon ? "скоро" : w.meta),
       !w.soon && w.genre && el("p", { class: "meta" }, w.genre),
       !w.soon && w.blurb && el("p", { class: "blurb" }, w.blurb),
+      !w.soon && renderTags(w),
       !w.soon && el("div", { class: "links" },
         ...(w.links.length
           ? w.links.map(siteLink)
           : [el("span", {}, "посилання ще немає")]),
       ),
+      renderSiblings(w),
     ),
   );
   playSubtitles(sub, w);
+}
+
+// Теги — під описом: спершу тропи (крім основної категорії, вона у фільтрі), далі tags із WORKS, без повторів.
+function renderTags(w) {
+  const tropes = w.tropes.map((key) => TROPES[key]).filter((t) => t.tag && !t.main)
+    .map((t) => t.tag[0].toUpperCase() + t.tag.slice(1));
+  const tags = [...new Set([...tropes, ...w.tags])];
+  return tags.length > 0 && el("ul", { class: "tags", "aria-label": "Теги" }, ...tags.map((t) => el("li", {}, t)));
+}
+
+// Решта текстів серії — під посиланнями.
+function renderSiblings(w) {
+  const rest = channelOf(w).filter((other) => other !== w);
+  return rest.length > 0 && el("div", { class: "siblings" },
+    el("p", { class: "meta" }, "Ще із серії"),
+    ...rest.map((other) => el("button", { class: "sibling", onClick: () => pickSibling(other) },
+      el("img", { src: other.img, alt: "" }), el("span", {}, other.title))),
+  );
+}
+
+function pickSibling(w) {
+  choose(w);
+  document.querySelector(".sibling").focus({ preventScroll: true });
 }
 
 function choose(w) {
@@ -102,8 +127,9 @@ function choose(w) {
 
 // Кнопки − і + ходять лише по каналах, що пройшли фільтр.
 function step(dir) {
-  const list = ALL.filter(matches);
-  choose(list[(list.indexOf(now) + dir + list.length) % list.length]);
+  const list = pickFrom(matches);
+  const at = list.findIndex((w) => number(w) === number(now));
+  choose(list[(at + dir + list.length) % list.length]);
   $(dir < 0 ? "prev" : "next-ch").focus({ preventScroll: true });
   revealChannel();
 }
@@ -125,62 +151,38 @@ function pickChannel(w) {
 }
 
 function renderChannels() {
-  $("channels").replaceChildren(...GROUPS
-    .map((g) => ({ ...g, items: g.items.filter(matches) }))
-    .filter((g) => g.items.length)
-    .map((g) => el("section", {},
-      el("h2", {}, g.title),
-      el("div", { class: "channels__row" },
-        ...g.items.map((w) => el("button", { class: "ch", "aria-pressed": String(w === now), onClick: () => pickChannel(w) },
-          el("img", { src: w.img, alt: "" }), el("b", {}, number(w)), el("span", {}, w.title),
-        )),
-      ),
+  $("channels").replaceChildren(...pickFrom(matches).map((w) =>
+    el("button", { class: "ch", "aria-pressed": String(number(w) === number(now)), onClick: () => pickChannel(w) },
+      el("img", { src: w.img, alt: "" }), el("b", {}, number(w)),
+      w.adult && el("span", { class: "adult" }, "18+"),
+      el("span", {}, w.title),
     )));
-  // Ряд перемальовано з початку — докручуємо до обраного кадру.
-  const on = document.querySelector('.ch[aria-pressed="true"]');
-  if (on) on.parentElement.scrollLeft = on.offsetLeft - on.parentElement.offsetLeft - 40;
 }
 
-/* Теги */
+/* Категорії */
 
-const tagKeys = (main) => Object.keys(TROPES).filter((key) => TROPES[key].tag && !!TROPES[key].main === main);
-const countIn = (list, key) => list.filter((w) => w.tropes.includes(key)).length;
+// Скільки каналів у категорії.
+const count = (key) => pickFrom((w) => w.tropes.includes(key)).length;
 
-function chip(id, label, count, on, onClick) {
+function chip(id, label, amount, on, onClick) {
   return el("button", { class: "chip", id: `tag-${id}`, "aria-pressed": String(on), onClick },
-    label, el("small", {}, count));
+    label, el("small", {}, amount));
 }
 
-// Настрої показуємо лише ті, що є в обраній категорії.
 function renderChips() {
-  const list = ALL.filter(inCategory);
   $("categories").replaceChildren(
-    chip("all", "усі", ALL.length, !category, () => setCategory(null)),
-    ...tagKeys(true).map((key) => chip(key, TROPES[key].tag, countIn(ALL, key), category === key, () => setCategory(key))),
-  );
-  $("moods").replaceChildren(
-    ...tagKeys(false).filter((key) => countIn(list, key))
-      .map((key) => chip(key, TROPES[key].tag, countIn(list, key), moods.has(key), () => toggleMood(key))),
+    chip("all", "усі", CHANNELS.length, !category, () => setCategory(null)),
+    ...Object.keys(TROPES).filter((key) => TROPES[key].main)
+      .map((key) => chip(key, TROPES[key].tag, count(key), category === key, () => setCategory(key))),
   );
 }
 
 function setCategory(key) {
   category = key;
-  // Настрої, яких у новій категорії нема, знімаємо.
-  moods.forEach((mood) => { if (!countIn(ALL.filter(inCategory), mood)) moods.delete(mood); });
-  applyFilter(key || "all");
-}
-
-function toggleMood(key) {
-  if (!moods.delete(key)) moods.add(key);
-  applyFilter(key);
-}
-
-function applyFilter(focusId) {
   renderChips();
-  $(`tag-${focusId}`).focus();
+  $(`tag-${key || "all"}`).focus();
   // Поточний текст не пройшов фільтр — вмикаємо перший, що пройшов.
-  choose(matches(now) ? now : ALL.find(matches));
+  choose(matches(now) ? now : pickFrom(matches)[0]);
 }
 
 renderChips();

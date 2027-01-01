@@ -1,4 +1,4 @@
-// Опитувальник-дерево. Дані текстів, cover(), el(), renderWork() — з quiz.js.
+// Опитувальник-дерево. Дані текстів — works.js, cover(), el(), renderWork() — ui.js.
 // Вузол: { text, options: [...] }. Варіант веде або в інший вузол (next), або одразу до тексту (work).
 // adult: true — варіант бачать лише ті, кому є 18. setAdult — відповідь на питання про вік.
 // keep — категорична відповідь: далі лишаються тільки тексти, для яких keep(w) повертає true.
@@ -42,7 +42,6 @@ const TREE = {
   era: {
     text: "Яке десятиліття пахне тобі домом?",
     options: [
-      { label: "XVII століття", work: "Z" },
       { label: "сорокові", next: "forties" },
       { label: "нульові", next: "noughties" },
       { label: "двадцяті", next: "car" },
@@ -93,6 +92,7 @@ function words(w) {
 // Шлях: [{ node, option, auto }] — де були і що обрали. auto — пройдено само (лишався один варіант).
 let treePath = [];
 let treeKeep = null;
+const lastStep = () => treePath[treePath.length - 1];
 
 // Пул з тегів: тексти, в яких є хоч один обраний тег. Нічого не обрано — шукаємо серед усіх.
 const treeTags = new Set();
@@ -106,12 +106,13 @@ function refreshFilters() {
 }
 
 // Варіант лишається, якщо за ним є хоч один текст з пулу, що проходить вік і фільтр часу.
+// Тексту нема у WORKS або він чернетка — варіант ховаємо.
 // Дивимось так, ніби цю відповідь уже дано: adult — вік, keep — фільтр часу на цьому шляху.
 function reachable(opt, adult = isAdult, keep = treeKeep) {
   if ("setAdult" in opt) adult = opt.setAdult;
   if (opt.keep) keep = opt.keep;
   if (opt.adult && !adult) return false;
-  if (opt.work) return inPool(opt.work) && (!keep || keep(WORKS[opt.work]));
+  if (opt.work) return isReady(opt.work) && inPool(opt.work) && (!keep || keep(WORKS[opt.work]));
   return TREE[opt.next].options.some((o) => reachable(o, adult, keep));
 }
 
@@ -124,7 +125,7 @@ const visibleOptions = (node) => TREE[node].options.some((o) => "setAdult" in o)
 // Питання з одним варіантом не питаємо — проходимо самі.
 function autoAdvance() {
   while (true) {
-    const last = treePath[treePath.length - 1];
+    const last = lastStep();
     if (last && last.option.work) return;
     const node = treeNode();
     const opts = visibleOptions(node);
@@ -135,7 +136,7 @@ function autoAdvance() {
 }
 
 function treeNode() {
-  const last = treePath[treePath.length - 1];
+  const last = lastStep();
   return last ? last.option.next : TREE_ROOT;
 }
 
@@ -147,7 +148,7 @@ function treeNode() {
 function renderWalk(scroll = true) {
   let num = 0;
   const levels = treePath.flatMap((step, depth) => step.auto ? [] : [treeLevel(step.node, depth, step.option, ++num)]);
-  const last = treePath[treePath.length - 1];
+  const last = lastStep();
   const workKey = last && last.option.work;
 
   if (!workKey && visibleOptions(treeNode()).length) levels.push(treeLevel(treeNode(), treePath.length, null, ++num));
@@ -221,29 +222,30 @@ function drawLinks() {
   svg.replaceChildren(...paths);
 }
 
+// Шлях змінився — перерахувати фільтри, пройти очевидне й намалювати.
+function updateWalk(scroll) {
+  refreshFilters();
+  autoAdvance();
+  renderWalk(scroll);
+}
+
 function treeChoose(depth, node, option) {
   treePath = treePath.slice(0, depth);
   treePath.push({ node, option });
-  refreshFilters();
-  autoAdvance();
-  renderWalk();
+  updateWalk();
 }
 
 function treeBack() {
   // Знімаємо останню свою відповідь разом з усім, що пройшлося після неї само.
   if (!treePath.some((step) => !step.auto)) { scrollToTags(); return; }
   while (treePath.length && treePath.pop().auto);
-  refreshFilters();
-  autoAdvance();
-  renderWalk();
+  updateWalk();
 }
-
-/* Події */
 
 /* Теги */
 
 function renderChips() {
-  const count = (trope) => Object.values(WORKS).filter((w) => !w.draft && w.tropes.includes(trope)).length;
+  const count = (trope) => READY.filter((key) => WORKS[key].tropes.includes(trope)).length;
   $("t-chips").replaceChildren(...Object.entries(TROPES).filter(([, t]) => t.tag).map(([trope, t]) =>
     el("button", {
       class: "chip",
@@ -252,7 +254,7 @@ function renderChips() {
     }, t.tag, el("span", { class: "chip__count" }, count(trope)))
   ));
   $("t-pool").textContent = treeTags.size
-    ? `у пулі ${Object.keys(WORKS).filter((k) => !WORKS[k].draft && inPool(k)).length} з ${Object.values(WORKS).filter((w) => !w.draft).length} текстів`
+    ? `у пулі ${READY.filter(inPool).length} з ${READY.length} текстів`
     : "нічого не обрано — шукатимемо серед усього";
 }
 
@@ -262,9 +264,7 @@ function toggleTag(trope) {
   else treeTags.add(trope);
   renderChips();
   treePath = [];
-  refreshFilters();
-  autoAdvance();
-  renderWalk(false);
+  updateWalk(false);
 }
 
 function scrollToTags() {
@@ -273,18 +273,18 @@ function scrollToTags() {
 
 function treeStart() {
   treePath = [];
-  refreshFilters();
-  autoAdvance();
-  renderWalk(false);
+  updateWalk(false);
   $("tree-walk").scrollIntoView({ behavior: "smooth", block: "start" });
 }
+
+/* Події */
 
 $("t-start").addEventListener("click", scrollToTags);
 $("t-go").addEventListener("click", treeStart);
 $("t-back").addEventListener("click", treeBack);
 $("t-restart").addEventListener("click", scrollToTags);
-window.addEventListener("resize", () => drawLinks());
+window.addEventListener("resize", drawLinks);
 
+renderStart();
 renderChips();
-autoAdvance();
-renderWalk(false);
+updateWalk(false);

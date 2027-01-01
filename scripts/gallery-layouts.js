@@ -15,15 +15,6 @@ function gallerySeries() {
   return series;
 }
 
-function photoTag(photo, sizes, eager) {
-  const full = encodeURI(photo.src);
-  const thumb = full.replace("../images/", "../images/thumbs/");
-  const loading = eager ? 'fetchpriority="high"' : 'loading="lazy"';
-  return `<a href="${full}" target="_blank"><img src="${thumb}"
-    srcset="${thumb} ${Math.min(photo.w, 800)}w, ${full} ${photo.w}w" sizes="${sizes}"
-    width="${photo.w}" height="${photo.h}" alt="${photo.alt}" decoding="async" ${loading}></a>`;
-}
-
 const Layouts = {
   // 1. One horizontal strip per series, titled
   series(series) {

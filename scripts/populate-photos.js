@@ -163,6 +163,15 @@ const GallerySelection = [
 // Column widths from .masonry-grid breakpoints in styles/posts.css
 const SIZES = "(max-width: 480px) 100vw, (max-width: 768px) 50vw, (max-width: 1100px) 33vw, 25vw";
 
+function photoTag(photo, sizes, eager) {
+  const full = encodeURI(photo.src);
+  const thumb = full.replace("../images/", "../images/thumbs/");
+  const loading = eager ? 'fetchpriority="high"' : 'loading="lazy"';
+  return `<a href="${full}" target="_blank"><img src="${thumb}"
+    srcset="${thumb} ${Math.min(photo.w, 800)}w, ${full} ${photo.w}w" sizes="${sizes}"
+    width="${photo.w}" height="${photo.h}" alt="${photo.alt}" decoding="async" ${loading}></a>`;
+}
+
 function populateMasonry(containerId) {
   const container = document.getElementById(containerId);
   container.innerHTML = "";
@@ -173,17 +182,6 @@ function populateMasonry(containerId) {
   GallerySelection.forEach((path, i) => {
     const photo = bySrc["../images/" + path];
     if (!photo) return console.warn("Not in Photos:", path);
-    const full = encodeURI(photo.src);
-    const thumb = full.replace("../images/", "../images/thumbs/");
-    const thumbW = Math.min(photo.w, 800);
-    const loading = i < 4 ? 'fetchpriority="high"' : 'loading="lazy"';
-    container.insertAdjacentHTML("beforeend", `
-      <div class="masonry-item">
-        <a href="${full}" target="_blank">
-          <img src="${thumb}" srcset="${thumb} ${thumbW}w, ${full} ${photo.w}w" sizes="${SIZES}"
-            width="${photo.w}" height="${photo.h}" alt="${photo.alt}" decoding="async" ${loading}>
-        </a>
-      </div>
-    `);
+    container.insertAdjacentHTML("beforeend", `<div class="masonry-item">${photoTag(photo, SIZES, i < 4)}</div>`);
   });
 }

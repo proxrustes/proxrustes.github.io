@@ -19,7 +19,8 @@ h1 { font: 800 clamp(40px, 7vw, 72px)/1.05 "Unbounded", sans-serif; }
 button { font: inherit; color: inherit; cursor: pointer; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid #fff3dc; outline-offset: 3px; }
-.quiz { display: inline-block; margin-top: 12px; }
+.top { margin-bottom: 20px; }
+.quiz { display: inline-block; margin-top: 8px; }
 
 /* Телевізор */
 
@@ -41,59 +42,75 @@ a { color: inherit; }
 .knobs button:hover { background: #6b5240; }
 
 .about h2 { margin-bottom: 6px; font: 800 clamp(22px, 2.6vw, 32px)/1.15 "Unbounded", sans-serif; overflow-wrap: anywhere; }
-.about small { font: 400 14px "Golos Text", sans-serif; white-space: nowrap; }
+.adult { display: inline-block; padding: 4px 8px; border-radius: 6px; background: #d90416; color: #fff; font: 800 18px/1 "Golos Text", sans-serif; white-space: nowrap; }
+.about .adult { vertical-align: middle; }
 .meta { font-size: 14px; }
 .blurb { margin-top: 10px; white-space: pre-line; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.tags li { padding: 3px 10px; border-radius: 6px; background: #7d3319; font-size: 14px; }
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .links a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 16px 8px 8px; border-radius: 6px; background: #fff3dc; color: #4a1d0e; text-decoration: none; }
 .links a:not(:has(img)) { padding-left: 16px; }
 .links img { width: 28px; height: 28px; border-radius: 5px; }
 .links a:hover { background: #fff; }
+.paper .links { font: 16px/1.5 "Golos Text", sans-serif; }
+.paper .links a { background: #4a1d0e; color: #fff3dc; }
+.paper .links a:hover { background: #6e3015; }
+/* Решта серії */
+.siblings { display: grid; justify-items: start; gap: 8px; margin-top: 18px; }
+.sibling { display: flex; align-items: center; gap: 12px; padding: 0; border: 0; background: none; line-height: 1.3; text-align: left; }
+.sibling img { width: 72px; aspect-ratio: 5 / 4; object-fit: cover; border: 3px solid #1b1512; border-radius: 10px; background: #000; }
+.sibling:hover span { text-decoration: underline; }
+.sibling:hover img { border-color: #d8c7a8; }
+
+/* Есеї — газета */
+
+.essays { margin-bottom: 32px; }
+.paper { padding: 14px 22px 18px; background: #e9e2d0; color: #1c1a17; font: 17px/1.4 "Old Standard TT", serif; transform: rotate(-0.7deg); box-shadow: 0 10px 22px #0007; }
+.paper__top { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 6px; border-bottom: 3px double; font-style: italic; }
+.paper h3 { margin: 12px 0; font-size: clamp(25px, 2.6vw, 36px); line-height: 1.05; text-wrap: balance; }
+.paper__cols { columns: 2 230px; column-gap: 24px; column-rule: 1px solid #1c1a1766; }
+.paper__cols p { margin-bottom: 8px; break-inside: avoid; }
+.paper :focus-visible { outline-color: #1c1a17; }
 
 /* Теги */
 
-.filters { margin-bottom: 32px; }
-.filters__label { margin: 20px 0 8px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chips--main .chip { padding: 12px 20px; font: 800 17px/1.4 "Unbounded", sans-serif; }
+.filters { display: grid; gap: 8px; margin-bottom: 20px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips--main .chip { padding: 5px 13px; font: 800 14px/1.4 "Unbounded", sans-serif; }
 .chips--main small { font-family: "Golos Text", sans-serif; font-weight: 400; }
-.chip { display: inline-flex; align-items: baseline; gap: 8px; padding: 9px 16px; border: 1px solid #d8c7a8; border-radius: 99px; background: #4a1d0e; }
-.chip small { font-size: 13px; opacity: 0.75; }
+.chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 11px; font-size: 14px; border: 1px solid #d8c7a8; border-radius: 99px; background: #4a1d0e; }
+.chip small { font-size: 12px; opacity: 0.75; }
 .chip:hover { background: #6e3015; }
 .chip[aria-pressed="true"] { background: #fff3dc; color: #4a1d0e; }
 
 /* Канали */
 
-.channels section { padding: 18px 0; border-top: 1px solid #d8c7a840; }
-.channels h2 { margin-bottom: 4px; font-size: 22px; line-height: 1.3; }
-/* Кадри в один ряд; не влазять — гортаються вбік */
-.channels__row { display: grid; grid-auto-flow: column; grid-auto-columns: 172px; justify-content: start; gap: 14px; margin: 0 -4px; padding: 8px 4px; overflow-x: auto; scroll-snap-type: x proximity; }
-.ch { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 0; border: 0; background: none; line-height: 1.3; text-align: left; scroll-snap-align: start; }
-.ch img { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border: 5px solid #1b1512; border-radius: 16px; background: #000; }
+.channels { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 18px 14px; }
+.ch { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 0; border: 0; background: none; line-height: 1.3; text-align: left; }
+.ch img { display: block; width: 100%;  object-fit: contain; border: 5px solid #1b1512; border-radius: 16px; background: #000; }
 .ch b { position: absolute; top: 10px; right: 10px; padding: 2px 6px; border-radius: 6px; background: #000b; font: 600 20px/1 "Pixelify Sans", monospace; color: #5dff70; }
+.ch .adult { position: absolute; top: 10px; left: 10px; }
 .ch:hover img { border-color: #d8c7a8; }
 .ch[aria-pressed="true"] { color: #ffe81a; }
 .ch[aria-pressed="true"] img { border-color: #ffe81a; }
 
-/* Великі екрани — дві колонки: ліва стоїть на місці, права (фільтри й список) гортається */
+/* Великі екрани — дві колонки: ліва (фільтри й список) гортається, права (телевізор) стоїть на місці */
 @media (min-width: 1100px) {
   .page { max-width: 1432px; padding-block: 0; }
-  .layout { display: grid; grid-template-columns: 508px minmax(0, 1fr); gap: 24px; align-items: start; }
-  /* Поля з боків — щоб не обрізалась тінь телевізора. Низьке вікно — ліва колонка гортається сама. */
-  .left { position: sticky; top: 0; height: 100vh; margin-left: -24px; padding: 32px 24px; overflow-y: auto; scrollbar-width: none; }
-  .side { padding: 40px 0 64px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 508px; column-gap: 24px; align-items: start; }
+  /* Поля з боків — щоб не обрізалась тінь телевізора. Низьке вікно — права колонка гортається сама. */
+  .side { grid-area: 1 / 1; padding: 36px 0 64px; }
   h1 { font-size: 52px; }
-  .show { grid-template-columns: minmax(0, 1fr); gap: 24px; min-height: 0; margin: 24px 0 0; }
+  .show { grid-area: 1 / 2; position: sticky; top: 0; height: 100vh; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 24px; min-height: 0; margin: 0 -24px 0 0; padding: 32px 24px; overflow-y: auto; scrollbar-width: none; }
   .tv { grid-template-columns: minmax(0, 1fr) 64px; gap: 12px; padding: 14px; }
   .knobs button { width: 46px; height: 46px; }
   .subs { font-size: 14px; }
   .about h2 { font-size: 26px; }
-  .channels__row { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); overflow: visible; }
   .ch { scroll-margin-block: 60px; }
 }
 
 @media (max-width: 760px) {
-  .channels__row { grid-auto-columns: 140px; }
   .show { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 24px; }
   .tv { grid-template-columns: minmax(0, 1fr) 64px; padding: 12px; gap: 10px; }
   .knobs button { width: 46px; height: 46px; }
